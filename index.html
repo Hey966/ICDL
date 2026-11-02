@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>Unit 1–4 中英交錯測驗 · iPhone / iPad</title>
+<style>
+:root{--ink:#14253a;--muted:#617288;--canvas:#f4f7fb;--line:#e2eaf3;--white:#fff;--primary:#385cdd;--primaryD:#2649c9;--mint:#007d65;--mintBg:#eafaf3;--rose:#ae3250;--roseBg:#fff0f3;--shadow:0 12px 38px rgba(32,55,94,.065)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.52;min-height:100vh}
+button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.46}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9fb2ff;outline-offset:3px}
+.page{width:min(940px,calc(100% - 32px));margin:0 auto;padding:34px 0 65px}.masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}.smallcap{font-size:12px;letter-spacing:.16em;font-weight:750;color:var(--primary);text-transform:uppercase}.masthead h1{font-size:clamp(25px,4.5vw,38px);letter-spacing:-.035em;line-height:1.22;margin:7px 0 9px}.masthead p{color:var(--muted);margin:0;font-size:14px}.lozenge{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#e9f4ee;color:#276747;border:1px solid #d9ebdc;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:750;margin-top:4px}.lozenge i{display:block;width:7px;height:7px;background:#33a47b;border-radius:50%}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);padding:clamp(20px,4.8vw,36px)}.panel+.panel{margin-top:18px}.sectionTitle{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 7px}.desc{font-size:14px;color:var(--muted);margin:0 0 24px}.fLabel{font-size:13px;font-weight:750;margin-bottom:10px;display:block}.unitGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.unitChip{position:relative;display:block;cursor:pointer}.unitChip input{position:absolute;opacity:0;pointer-events:none}.unitInner{padding:17px 12px;border:1.5px solid var(--line);background:#fbfcff;border-radius:14px;transition:.2s;display:flex;flex-direction:column;gap:3px}.unitChip input:checked+.unitInner{background:#edf2ff;border-color:#5471ea;box-shadow:inset 0 0 0 1px #5471ea}.unitChip input:focus-visible+.unitInner{outline:3px solid #9fb2ff;outline-offset:2px}.unitName{font-weight:800;font-size:15px}.unitCount{color:var(--muted);font-size:12px}.unitChip input:checked+.unitInner .unitCount{color:#3a54a3}.divider{height:1px;background:var(--line);margin:26px 0}.settingRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}.settingControl{display:block;width:100%;padding:12px 15px;border:1px solid #cdd9eb;background:white;border-radius:12px;color:var(--ink);font-size:15px}.settingFixed{display:flex;align-items:center;min-height:48px;padding:11px 14px;border:1px solid var(--line);background:#f8faff;border-radius:12px;color:#445b77;font-size:14px}.startRow{display:flex;align-items:center;justify-content:space-between;margin-top:27px;gap:15px}.hintLine{font-size:12px;color:var(--muted);max-width:420px}.btn{border:0;border-radius:13px;background:var(--primary);color:white;padding:13px 19px;font-weight:750;font-size:14px;transition:.18s}.btn:hover:not(:disabled){background:var(--primaryD);transform:translateY(-1px)}.btn.secondary{color:var(--ink);background:#eef2fa;border:1px solid #e2e8f5}.btn.secondary:hover:not(:disabled){background:#e0e8f8}.btn.ghost{background:transparent;border:1px solid #dce3f0;color:var(--muted)}.btn.ghost:hover:not(:disabled){background:#f2f6fc}.btnRow{display:flex;gap:10px;flex-wrap:wrap}.hide{display:none!important}
+.topStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.stat{padding:14px 17px;background:white;border:1px solid var(--line);border-radius:15px}.stat b{font-size:20px;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.quizHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.qTag{font-size:12px;color:var(--primary);background:#edf2ff;border-radius:100px;padding:6px 10px;font-weight:800;letter-spacing:.025em}.progressText{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.bar{height:7px;width:100%;border-radius:99px;background:#eaf0f8;overflow:hidden;margin-bottom:27px}.barIn{height:100%;width:0%;background:var(--primary);border-radius:99px;transition:width .25s}.qLead{color:var(--muted);font-size:14px;font-weight:650;margin:0 0 8px}.qWord{font-size:clamp(30px,7vw,51px);font-weight:850;line-height:1.25;margin:0 0 5px;letter-spacing:-.035em;overflow-wrap:anywhere}.qPos{display:inline-block;background:#eef3f8;border-radius:7px;color:#5b7188;padding:2px 7px;font-weight:700;font-size:13px;margin:12px 0 19px}.optGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.opt{width:100%;border:1.5px solid #dce5f0;background:white;color:var(--ink);border-radius:13px;display:flex;align-items:center;gap:13px;text-align:left;padding:16px 15px;min-height:74px;transition:.15s}.opt:hover:not(:disabled){background:#f6f8ff;border-color:#7389e9}.opt:disabled{opacity:1;cursor:default}.optKey{flex-shrink:0;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#edf1f8;font-size:13px;font-weight:850;color:#59718d}.optText{font-size:16px;font-weight:670;line-height:1.4;overflow-wrap:anywhere}.opt.good{background:var(--mintBg);border-color:#44b99e}.opt.good .optKey{background:#cff1e4;color:#056750}.opt.bad{background:var(--roseBg);border-color:#e293a3}.opt.bad .optKey{background:#f9dce3;color:#a22444}.opt.faded{opacity:.48}.feedback{border-radius:13px;padding:16px 18px;margin-top:18px;border:1px solid #a9d6bf;background:#f0fbf4}.feedback.wrong{background:#fff3f4;border-color:#f0c2cc}.feedback b{display:block;font-size:15px;margin-bottom:5px}.feedback p{margin:0;font-size:14px;line-height:1.75}.feedback .source{font-size:13px;opacity:.85;margin-top:4px}.afterQ{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px}.kbTip{font-size:12px;color:#8492a5}
+.resultHero{display:flex;gap:22px;align-items:center;justify-content:space-between}.resultTitle{font-size:clamp(24px,5vw,34px);font-weight:850;line-height:1.3;margin:4px 0 8px}.resultMeta{color:var(--muted);font-size:14px}.scoreCircle{flex-shrink:0;width:126px;height:126px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#eaf0ff;border:10px solid #d8e2ff;color:#2449b7}.scoreCircle strong{font-size:31px;line-height:1}.scoreCircle small{font-weight:750;font-size:11px;margin-top:6px}.resultStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.resultStat{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:15px}.resultStat strong{display:block;font-size:22px}.resultStat small{color:var(--muted);font-size:12px}.wrongHead{margin-top:10px;border-top:1px solid var(--line);padding-top:23px;font-weight:850;font-size:17px}.wrongList{display:flex;flex-direction:column;gap:9px;max-height:560px;overflow:auto;margin:15px 0 21px}.wrongItem{border-radius:12px;border:1px solid var(--line);background:#fcfdff;padding:13px 15px}.wrongItem .word{font-weight:800;margin-bottom:4px}.wrongItem .gloss{color:#53657a;font-size:13px}.wrongItem .answer{color:var(--rose);font-size:13px;margin-top:5px}.footerNote{margin-top:20px;color:#8793a5;font-size:12px;text-align:center}
+@media(max-width:650px){.page{width:min(100% - 24px,940px);padding:24px 0 44px}.masthead{display:block}.lozenge{margin-top:13px}.unitGrid{grid-template-columns:repeat(2,1fr)}.settingRow{grid-template-columns:1fr;gap:18px}.startRow{flex-direction:column;align-items:stretch}.startRow .btn{width:100%}.optGrid{grid-template-columns:1fr}.opt{min-height:65px;padding:12px}.qWord{font-size:36px}.afterQ{flex-wrap:wrap}.afterQ .btn{width:100%}.kbTip{display:none}.resultHero{align-items:flex-start;gap:10px}.scoreCircle{width:103px;height:103px;border-width:7px}.scoreCircle strong{font-size:25px}.resultStats{gap:7px}.resultStat{padding:11px}.resultStat strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Safari / iPhone / iPad compatibility */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-top:env(safe-area-inset-top);-webkit-tap-highlight-color:transparent}
+button,select,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{appearance:none;-webkit-appearance:none;user-select:none;-webkit-user-select:none}
+.page{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+.settingControl{font-size:16px;min-height:50px}
+.unitInner{min-height:62px}
+.btn{min-height:48px}
+.opt{min-height:66px}
+.iosNote{background:#f5f8ff;border:1px solid #dfE7fc;border-radius:12px;margin:19px 0 0;padding:12px 14px;color:#51637c;font-size:13px;line-height:1.6}
+.sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(12,24,41,.56)}
+.sheetCard{background:white;border-radius:22px;padding:18px;width:min(620px,100%);max-height:88dvh;overflow-y:auto;box-shadow:0 15px 70px rgba(0,0,0,.24)}
+.sheetTitle{font-size:20px;font-weight:800;margin:0 0 7px}
+.sheetCopy{font-size:13px;color:var(--muted);margin:0 0 12px}
+.sheetArea{display:block;width:100%;min-height:180px;max-height:35vh;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;line-height:1.55;resize:vertical;background:#f8faff;color:var(--ink);-webkit-user-select:text;user-select:text}
+.sheetBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.sheetBtns .btn{flex:1 1 125px}
+#copyStatus{font-size:12px;min-height:1.3em;margin-top:9px;color:var(--muted)}
+@media (hover:none){.opt:hover:not(:disabled){background:white;border-color:#dce5f0}.btn:hover:not(:disabled){transform:none}}
+@media(max-width:650px){.page{width:calc(100% - 24px);padding-top:22px}.panel{border-radius:20px}.qWord{font-size:clamp(29px,9vw,38px)}.optText{font-size:16px}.opt{padding:14px 12px;gap:11px}.afterQ{margin-top:17px}.feedback{margin-top:14px}.btnRow{width:100%}.btnRow .btn{flex:1 1 100%}.topStats .stat{padding:12px 10px}.topStats .stat b{font-size:19px}.resultHero{gap:9px}.resultTitle{font-size:23px}.scoreCircle{width:91px;height:91px}.scoreCircle strong{font-size:23px}}
+@media(max-width:370px){.scoreCircle{width:82px;height:82px;border-width:6px}.scoreCircle strong{font-size:21px}.unitInner{padding:13px 9px}.qWord{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="masthead"><div><div class="smallcap">VOCABULARY PRACTICE · UNIT 01—04</div><h1>中英交錯選擇測驗</h1><p>依照原始單字表設計 · 400 筆詞條 · ABCD 四選一</p></div><span class="lozenge"><i></i>離線可使用</span></header>
+
+<section id="setup" class="panel" aria-labelledby="setupTitle">
+  <h2 class="sectionTitle" id="setupTitle">建立測驗</h2>
+  <p class="desc">選擇測驗範圍與題數。每次重新開始，都會隨機出題與排列答案。</p>
+  <span class="fLabel">選擇單元（可複選）</span>
+  <div class="unitGrid" id="unitGrid">
+    <label class="unitChip"><input type="checkbox" value="1" checked><span class="unitInner"><span class="unitName">Unit 1</span><span class="unitCount">100 筆詞條</span></span></label>
+    <label class="unitChip"><input type="checkbox" value="2" checked><span class="unitInner"><span class="unitName">Unit 2</span><span class="unitCount">100 筆詞條</span></span></label>
+    <label class="unitChip"><input type="checkbox" value="3" checked><span class="unitInner"><span class="unitName">Unit 3</span><span class="unitCount">108 筆詞條</span></span></label>
+    <label class="unitChip"><input type="checkbox" value="4" checked><span class="unitInner"><span class="unitName">Unit 4</span><span class="unitCount">92 筆詞條</span></span></label>
+  </div>
+  <div class="divider"></div>
+  <div class="settingRow">
+    <label><span class="fLabel">測驗題數</span><select id="questionCount" class="settingControl"><option value="10">10 題 · 快速練習</option><option value="20" selected>20 題 · 一般練習</option><option value="50">50 題 · 加強練習</option><option value="100">100 題 · 大量練習</option><option value="all">全部詞條（最多 400 題）</option></select></label>
+    <div><span class="fLabel">出題方式</span><div class="settingFixed">英翻中 → 中翻英 → 英翻中…</div></div>
+  </div>
+  <div class="startRow"><div class="hintLine" id="poolHint">目前選擇：400 筆詞條。中文有多個「；」分隔意思時，每題只隨機顯示一個。</div><button class="btn" id="startBtn" type="button">開始測驗　→</button></div>
+  <div class="iosNote">iPhone／iPad 適用。觸控即可作答，題庫內建於此檔，無須網路。若「檔案」App 只顯示不能操作的預覽，請使用可執行 JavaScript 的瀏覽器或 HTML 檢視器開啟。</div>
+</section>
+
+<section id="quiz" class="hide" aria-label="測驗區">
+  <div class="topStats" aria-live="polite"><div class="stat"><b id="answeredNum">0</b><span>已作答</span></div><div class="stat"><b id="correctNum">0</b><span>答對</span></div><div class="stat"><b id="accuracyNum">—</b><span>正確率</span></div></div>
+  <div class="panel">
+    <div class="quizHead"><span class="qTag" id="qTag">UNIT 1 · 英翻中</span><span class="progressText" id="qProgress">第 1 / 20 題</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pBar"><div id="pBarIn" class="barIn"></div></div>
+    <p class="qLead" id="qLead">請選出正確的中文意思</p><h2 class="qWord" id="qWord">—</h2><span class="qPos" id="qPos">名詞 n.</span>
+    <div class="optGrid" id="options" role="group" aria-label="選項 A 至 D"></div>
+    <div class="feedback hide" id="feedback" role="status" aria-live="polite"><b id="feedbackTitle"></b><p id="feedbackBody"></p><p class="source" id="feedbackSource"></p></div>
+    <div class="afterQ"><span class="kbTip">鍵盤快捷鍵：A、B、C、D 作答，Enter 下一題</span><div class="btnRow"><button type="button" id="earlyBtn" class="btn ghost">提前結束</button><button type="button" id="nextBtn" class="btn hide">下一題 →</button></div></div>
+  </div>
+</section>
+
+<section id="results" class="panel hide" aria-labelledby="resultsTitle">
+  <div class="resultHero"><div><div class="smallcap">YOUR RESULTS</div><h2 class="resultTitle" id="resultsTitle">測驗完成</h2><p class="resultMeta" id="resultNote"></p></div><div class="scoreCircle"><strong id="finalPct">0%</strong><small>正確率</small></div></div>
+  <div class="resultStats"><div class="resultStat"><strong id="finalTotal">0</strong><small>已作答</small></div><div class="resultStat"><strong id="finalCorrect">0</strong><small>答對</small></div><div class="resultStat"><strong id="finalWrong">0</strong><small>答錯</small></div></div>
+  <div class="btnRow"><button type="button" class="btn" id="retryBtn">重練錯題</button><button type="button" class="btn secondary" id="againBtn">重新選擇測驗</button><button type="button" class="btn ghost" id="saveBtn">儲存／分享錯題紀錄</button></div>
+  <h3 class="wrongHead" id="wrongHead">錯題整理</h3><div id="wrongList" class="wrongList"></div>
+</section>
+<footer class="footerNote">詞義依《本校英語輔導英文單字表》Unit 1–4 原文保留。原始資料中的用字不另行修改。</footer>
+</div>
+<section id="exportSheet" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="sheetCard">
+    <h2 class="sheetTitle" id="exportTitle">錯題紀錄</h2>
+    <p class="sheetCopy">可直接複製內容。也可下載 TXT 並儲存至「檔案」。</p>
+    <textarea id="exportText" class="sheetArea" readonly aria-label="錯題文字"></textarea>
+    <div class="sheetBtns">
+      <button type="button" id="copyWrongBtn" class="btn">複製文字</button>
+      <button type="button" id="downloadWrongBtn" class="btn secondary">下載 TXT</button>
+      <button type="button" id="closeExportBtn" class="btn ghost">關閉</button>
+    </div>
+    <div id="copyStatus" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<script id="vocab-json" type="application/json">[[1,"army","n","軍隊；陸軍"],[1,"back","adj","背後的；後面的"],[1,"back","adv","向後地"],[1,"back","n","打包；背部"],[1,"back","v","使後退；支援"],[1,"blood","n","血；血液"],[1,"blood","v","使流血；使染血"],[1,"case","n","案件"],[1,"case","v","放入箱子"],[1,"data","n","資料；數據"],[1,"death","n","死亡"],[1,"drug","n","藥品"],[1,"drug","v","在…中下毒藥"],[1,"due","adj","應有的；合適的；到期的"],[1,"few","adj","一些"],[1,"first","adj","第一的"],[1,"first","adv","首先"],[1,"form","n","形狀；風格；表格；身體狀況"],[1,"form","v","形成；塑造"],[1,"fort","n","堡壘；城堡；要塞"],[1,"from","prep","從…"],[1,"gene","n","基因"],[1,"great","adj","重大的；不錯的"],[1,"great","adv","非常"],[1,"gun","n","槍"],[1,"hard","adj","困難的；堅硬的"],[1,"head","adj","首要的；前端的"],[1,"head","n","頭"],[1,"head","v","前進"],[1,"heart","n","心臟"],[1,"heart","v","使鼓舞；支持"],[1,"jeep","n","吉普車"],[1,"jet","n","戰鬥機；噴射機"],[1,"kind","adj","親切的；友善的"],[1,"kind","n","種類"],[1,"least","adv","最少地；最不"],[1,"least","n","最小"],[1,"left","adj","左邊的"],[1,"left","adv","向左地"],[1,"left","n","左邊"],[1,"legal","adj","合法的；法定的"],[1,"life","n","生活"],[1,"line","n","線"],[1,"list","n","清單；名冊"],[1,"lower","adj","下方的"],[1,"lower","v","降低"],[1,"mean","adj","惡毒的；小氣的"],[1,"mean","n","平均值；中間"],[1,"mean","v","表示…的意思"],[1,"MIA","abbr","任務中失踪"],[1,"model","adj","模範的；標準的"],[1,"model","n","模型；典範模特兒"],[1,"model","v","模仿；塑造"],[1,"order","n","命令；秩序"],[1,"order","v","點餐；命令"],[1,"per","n","每一；每"],[1,"place","n","地方"],[1,"point","n","看法；觀點；點"],[1,"point","v","指向；指出"],[1,"post","n","(監視)哨；(觀測)所"],[1,"POW","abbr","戰俘"],[1,"power","n","力量"],[1,"power","v","提供動力；驅動"],[1,"quite","adj","完全的；徹底的"],[1,"range","n","範圍；幅度；射程"],[1,"range","v","以…為範圍；延伸"],[1,"rate","n","比率；速度；等級；價格"],[1,"rate","v","評價；認為…是…"],[1,"real","adj","真正的"],[1,"real","adv","確實地；真正地"],[1,"real","n","現實；真實"],[1,"right","adj","右邊的；正確的"],[1,"right","n","權利"],[1,"right","v","糾正；扶正"],[1,"risk","n","冒險"],[1,"risk","v","冒…的危險"],[1,"role","n","角色"],[1,"saw","n","鋸"],[1,"saw","v","鋸斷；鋸成"],[1,"sense","n","感官；感覺"],[1,"space","n","空間"],[1,"still","adj","靜止的"],[1,"still","adv","仍然"],[1,"still","conj","然而；儘管如此"],[1,"still","n","寂靜；靜止"],[1,"still","v","使平靜；使靜止"],[1,"stuff","n","物；東西"],[1,"stuff","v","塞"],[1,"tank","n","水缸；貯水槽；坦克"],[1,"tax","n","稅金"],[1,"thus","adv","因此"],[1,"used","adj","習慣…的"],[1,"war","adj","戰爭的；軍事的"],[1,"war","n","戰爭"],[1,"war","v","參與戰爭；對抗"],[1,"while","conj","當..時"],[1,"while","v","度過"],[1,"will","n","意志"],[1,"yet","adj","尚未的；仍然的"],[1,"yet","conj","可是"],[2,"act","n","行為；法令"],[2,"act","v","主演；行動"],[2,"agree","v","同意"],[2,"base","n","基地"],[2,"basic","adj","基礎的；基本的"],[2,"bed","n","床"],[2,"bed","v","安置；嵌入"],[2,"bring","v","帶來"],[2,"build","v","蓋(房子)；建造"],[2,"chain","n","連鎖店；一連串；鏈"],[2,"chain","v","用鏈拴住"],[2,"chief","adj","最主要的"],[2,"chief","n","首領；機關首長"],[2,"claim","n","要求；主張"],[2,"claim","v","聲稱；要求"],[2,"coast","n","海岸；沿海地區"],[2,"coast","v","滑行；沿岸航行"],[2,"copy","n","副本"],[2,"copy","v","複製；抄襲"],[2,"court","n","法院"],[2,"court","v","追求；討好；設法獲得"],[2,"daily","adj","每日的"],[2,"daily","adv","每日地"],[2,"daily","n","日報"],[2,"dead","adj","死的"],[2,"evil","adj","邪惡的"],[2,"fair","adj","公平的"],[2,"fair","adv","公平地"],[2,"fair","n","市集；博覽會"],[2,"field","n","田地；牧場"],[2,"file","n","文件夾；卷宗；檔案"],[2,"file","v","歸檔；提出"],[2,"fine","adj","健康的；良好的"],[2,"fine","n","罰金"],[2,"fine","v","對…科處罰金"],[2,"firm","adj","堅固的；穩定的；堅定的"],[2,"firm","n","公司"],[2,"fresh","adj","新鮮的"],[2,"half","adj","一半的"],[2,"half","adv","一半地；相當地；有點"],[2,"half","n","一半"],[2,"hate","v","仇恨；憎恨"],[2,"heavy","adj","重的"],[2,"huge","adj","巨大的；龐大的"],[2,"kill","v","殺害"],[2,"laws","n","法律；規則"],[2,"link","n","連接；關連；關係"],[2,"lose","n","損失"],[2,"male","adj","雄性的；男子的"],[2,"male","n","男性；雄性"],[2,"march","n","進行曲；行軍"],[2,"march","v","行軍"],[2,"mouse","n","老鼠；滑鼠"],[2,"mouse","v","仔細尋找；偷偷摸摸地行動"],[2,"note","n","筆記；摘要"],[2,"note","v","注意；察覺"],[2,"pick","n","選擇"],[2,"pick","v","摘取；挑選"],[2,"press","n","新聞界；新聞媒體"],[2,"press","v","按；壓"],[2,"price","n","價格"],[2,"raise","v","舉起；抬起"],[2,"reach","n","可到的距離/範圍"],[2,"reach","v","抵達；達到"],[2,"rest","n","休息；剩餘；其他"],[2,"round","adj","圓形的"],[2,"round","adv","轉動地"],[2,"save","v","節省；拯救；保存"],[2,"seem","v","似乎"],[2,"share","n","份；配額；貢獻"],[2,"share","v","分擔；分享"],[2,"shot","n","注射"],[2,"shot","v","注射；射擊"],[2,"south","adj","南方的"],[2,"south","adv","朝南方"],[2,"south","n","南方"],[2,"space","v","間隔；分隔"],[2,"stage","n","時期；階段"],[2,"stage","v","上演"],[2,"star","n","星"],[2,"tend","v","易於…；傾向於…"],[2,"tough","adj","堅韌的；艱難的；難纏的"],[2,"trial","adj","試驗的；審判的"],[2,"trial","n","試驗；審判；考驗"],[2,"truth","n","實話；事實；實情"],[2,"usual","adj","平常的"],[2,"view","n","視野；風景；意見"],[2,"view","v","認為；視為"],[2,"voice","n","聲音；嗓子"],[2,"voice","v","講出；表達"],[2,"vote","n","投票；表決"],[2,"vote","v","選票；選舉"],[2,"watch","n","監視；手錶"],[2,"watch","v","看(電視)"],[2,"win","v","勝利；贏得"],[2,"wine","n","葡萄酒"],[2,"wish","n","願望"],[2,"wish","v","希望；願望"],[2,"worth","adj","值得…的"],[2,"worth","n","價值"],[3,"actress","n","女演員"],[3,"adopt","v","採用；收養"],[3,"afraid","adj","害怕的"],[3,"ally","n","友軍；盟友"],[3,"although","conj","雖然"],[3,"appear","v","出現"],[3,"apply","v","申請；應徵；應用"],[3,"as long as","pp","只要"],[3,"be able to","vp","能；會"],[3,"beef","n","牛肉"],[3,"bomb","n","炸彈"],[3,"bomb","v","投下炸彈"],[3,"brig","n","旅"],[3,"careful","adj","小心的"],[3,"carry","n","運輸；攜帶"],[3,"carry","v","運載；帶著"],[3,"cheap","adj","便宜的"],[3,"comb","n","梳子"],[3,"come to","vp","從昏迷中清醒"],[3,"correct","v","改正"],[3,"decide","v","決定"],[3,"different","adj","不同的"],[3,"draw","v","繪製；描寫"],[3,"dull","adj","遲鈍的；鈍的"],[3,"duty","n","責任；義務"],[3,"exact","adj","正確的；準確的"],[3,"excellent","adj","傑出的"],[3,"except","prep","除...之外"],[3,"exciting","adj","令人興奮的"],[3,"expensive","adj","昂貴的"],[3,"factory","n","工廠"],[3,"fail","v","失敗"],[3,"fall apart","vp","瓦解；失敗"],[3,"follow","v","遵守；跟隨"],[3,"gate","n","大門"],[3,"get rid of","vp","除去"],[3,"healthy","adj","健康的"],[3,"hurt","v","受傷"],[3,"important","adj","重要的"],[3,"in detail","pp","詳細地"],[3,"in general","pp","通常；一般地說"],[3,"item","n","細目；項目"],[3,"join","v","加入；連結"],[3,"keep from","vp","阻止；隱瞞；忍不住"],[3,"laugh at","vp","因…而發笑；嘲笑"],[3,"lay off","vp","解僱；裁員"],[3,"loud","adj","大聲的"],[3,"make sure","vp","確定"],[3,"minute","adj","微小的；詳細的；精細的"],[3,"minute","n","分鐘"],[3,"minute","v","記錄；記下"],[3,"mistake","n","錯誤；過失"],[3,"mix","v","混和；攙和"],[3,"notice","v","注意到；告知"],[3,"on sale","pp","上市的；減價；賤賣"],[3,"package","n","包裹"],[3,"pass","v","通過"],[3,"pass away","vp","過世；逝世"],[3,"pleasure","n","愉快；高興"],[3,"pleasure","v","使高興；使愉快"],[3,"popular","adj","流行的；受歡迎的"],[3,"prefer","v","較喜歡；寧願"],[3,"prepare","v","準備"],[3,"present","adj","現在的；出席的"],[3,"program","n","程式；節目"],[3,"program","v","編寫程序；設計計畫"],[3,"prove","v","證明；證實；結果為…"],[3,"put off","vp","延期"],[3,"quiz","n","測驗；考查"],[3,"rely on","vp","依靠；依賴；依仗"],[3,"repeat","v","重複；重做"],[3,"sharp","adj","鋒利的；尖的"],[3,"shock","n","震驚；打擊；電擊；休克"],[3,"shock","v","震驚；給予打擊；使受電擊"],[3,"shout","n","叫喊聲；歡呼聲"],[3,"shout","v","大叫；呼喊"],[3,"sight","adj","視力的；與視覺有關的"],[3,"sight","n","視覺；視力"],[3,"sight","v","看見；瞄準"],[3,"skilled","adj","熟練的"],[3,"soldier","n","士兵"],[3,"sore","adj","會痛的"],[3,"stand","n","主張；售貨攤"],[3,"stand","v","站立；站著"],[3,"station","v","配置於；佈署於；駐紮"],[3,"stick","n","棍子；手杖"],[3,"stick","v","堅守；黏住"],[3,"surprise","n","吃驚；驚訝"],[3,"tank","v","使失敗；使受損；徹底破產"],[3,"though","conj","雖然"],[3,"throw up","vp","嘔吐"],[3,"track","n","蹤跡；足跡；小徑"],[3,"turn off","vp","關掉"],[3,"turn on","vp","打開"],[3,"warm up","vp","熱身；熱車；暖身"],[3,"weak","adj","虛弱的"],[3,"weekend","n","週末"],[3,"wind","n","風"],[3,"wonder","n","奇蹟；奇景"],[3,"wonder","v","驚訝；想知道"],[3,"actor","n","男演員"],[3,"adult","n","成年人"],[3,"aid","n","輔助器具幫忙"],[3,"aid","v","幫忙；援助"],[3,"alive","adj","活著的"],[3,"apart","adv","分開地"],[3,"arm","v","武裝"],[3,"arms","n","軍械；軍備"],[4,"Asia","n","亞洲"],[4,"aside","adv","在旁邊"],[4,"board","n","董事會委員會；木板"],[4,"board","v","寄宿；乘坐"],[4,"brief","adj","短暫的；簡短的"],[4,"brief","n","簡報；摘要"],[4,"brief","v","對…做簡報"],[4,"camp","n","營地"],[4,"cash","n","現金；現款"],[4,"catch","n","捉；捕獲物"],[4,"catch","v","抓住；趕上"],[4,"check","n","測驗；檢查；支票；帳單"],[4,"check","v","檢查；檢驗"],[4,"club","adj","俱樂部的；集體的"],[4,"club","n","俱樂部；社團"],[4,"club","v","用棍子打"],[4,"crime","n","罪；罪行"],[4,"crime","v","犯下罪行"],[4,"debt","n","債務；債款"],[4,"die","n","模具；骰子"],[4,"die","v","死"],[4,"diet","n","飲食"],[4,"dress","n","洋裝"],[4,"dress","v","穿衣；穿正式的服裝"],[4,"drive","n","開車；驅動力"],[4,"drive","v","駕駛"],[4,"entry","n","進入；入口"],[4,"era","n","年代；紀元"],[4,"error","n","錯誤；差錯"],[4,"favor","n","恩惠；幫忙"],[4,"favor","v","支持；偏袒"],[4,"fire","v","開除"],[4,"force","n","力量；武力；兵力"],[4,"force","v","強迫"],[4,"glad","adj","高興的"],[4,"guide","n","導遊；引導；指導"],[4,"hole","n","洞"],[4,"hole","v","鑿洞"],[4,"host","n","主人"],[4,"host","v","招待客人；擔任主辦國(人)；當主持人"],[4,"judge","n","法官"],[4,"judge","v","判決；斷定"],[4,"lack","v","缺少；"],[4,"leave","v","離開"],[4,"major","adj","主要的"],[4,"major","n","少校"],[4,"major","v","主修"],[4,"mine","n","地雷；水雷"],[4,"minor","adj","次要的"],[4,"minor","n","未成年人"],[4,"minor","v","副修；選修"],[4,"occur","v","發生；出現；突然浮現"],[4,"odd","adj","奇數的；奇怪的"],[4,"offer","v","提供；提議"],[4,"ought","v","應該；應當"],[4,"pain","n","疼痛；痛苦；傷痛"],[4,"photo","adj","攝影的；照片的"],[4,"photo","n","相片"],[4,"photo","v","拍照；攝影"],[4,"plane","n","飛機"],[4,"pool","n","水池；池塘"],[4,"pool","v","集中；共用"],[4,"quiet","adj","沈默的"],[4,"quiet","n","安靜"],[4,"quiet","v","【美】安靜下來"],[4,"rain","n","雨水"],[4,"rain","v","下雨"],[4,"rapid","adj","快速的；急促的"],[4,"rapid","n","急流；湍流"],[4,"rare","adj","稀有的；罕見的"],[4,"rare","adv","很少地；不常地"],[4,"score","v","得分"],[4,"serve","v","為…服務"],[4,"shift","n","輪班(制)；變化"],[4,"shift","v","移動"],[4,"smart","adj","聰明的"],[4,"smart","n","劇痛；刺痛"],[4,"smart","v","感到刺痛；感到痛苦"],[4,"spot","adj","現場的；當場的"],[4,"spot","n","地點"],[4,"spot","v","發現；看見"],[4,"task","n","工作；任務"],[4,"trade","n","貿易；交易"],[4,"trade","v","作生意；交換"],[4,"unit","n","單位；單元"],[4,"upper","adj","較高的；上面的"],[4,"vast","adj","廣大的；數量龐大的"],[4,"vice","adj","副的；代理的"],[4,"vice","n","罪行；惡習"],[4,"wear","n","衣服；磨損"],[4,"wear","v","穿著；戴著"],[4,"wine","v","以酒食款待"]]</script>
+<script>
+(()=>{'use strict';
+const WORDS=JSON.parse(document.getElementById('vocab-json').textContent).map((row,id)=>({id,unit:row[0],en:row[1],pos:row[2],zh:row[3],senses:row[3].split(/[；;]/).map(s=>s.trim()).filter(Boolean)}));
+const $=id=>document.getElementById(id);
+const POSES={n:'名詞',v:'動詞',adj:'形容詞',adv:'副詞',conj:'連接詞',prep:'介系詞',abbr:'縮寫',pp:'片語',vp:'動詞片語',pron:'代名詞',num:'數詞',art:'冠詞',interj:'感嘆詞'};
+const names=['A','B','C','D'];
+let session=[],index=0,correct=0,records=[],answered=false,activePool=WORDS;
+const rand=n=>Math.floor(Math.random()*n);
+function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){['setup','quiz','results'].forEach(k=>$(k).classList.toggle('hide',k!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function chosenUnits(){return [...document.querySelectorAll('#unitGrid input:checked')].map(e=>Number(e.value))}
+function poolChanged(){const units=chosenUnits();const c=WORDS.filter(x=>units.includes(x.unit)).length;$('poolHint').textContent=`目前選擇：${c} 筆詞條。中文有「；」時，隨機取一個意思。`;$('startBtn').disabled=!c}
+function clean(s){return s.replace(/\s+/g,'').replace(/[，、。．！!]/g,'').trim()}
+function sharesSense(a,b){const aSet=new Set(a.senses.map(clean));return b.senses.some(s=>aSet.has(clean(s)))}
+function pickOne(senses){return senses[rand(senses.length)]}
+function createQuestion(entry,direction,pool){
+  const enToZh=direction==='en';
+  const chosenSense=pickOne(entry.senses);
+  const distractors=shuffled(pool.filter(e=> e.id!==entry.id && e.pos===entry.pos && e.en!==entry.en && !sharesSense(entry,e)));
+  // When a rare part of speech has fewer than three alternatives in the selected units,
+  // extend the choice pool using other parts of speech without duplicating the correct word.
+  const fallback=shuffled(WORDS.filter(e=>e.id!==entry.id && e.en!==entry.en && !sharesSense(entry,e) && !distractors.some(d=>d.id===e.id)));
+  const candidates=[...distractors,...fallback];
+  let chosen=[];
+  const texts=new Set([enToZh?clean(chosenSense):entry.en.toLowerCase()]);
+  for(const d of candidates){
+    let options=[];
+    if(enToZh)options=shuffled(d.senses).filter(s=>!texts.has(clean(s)));
+    else if(!texts.has(d.en.toLowerCase()) && !d.senses.some(s=>clean(s)===clean(chosenSense)))options=[d.en];
+    if(!options.length)continue;
+    const text=options[0];
+    texts.add(enToZh?clean(text):text.toLowerCase());chosen.push({entry:d,text});
+    if(chosen.length===3)break;
+  }
+  if(chosen.length<3)throw new Error('題目選項不足：'+entry.en);
+  const right={entry,text:enToZh?chosenSense:entry.en};
+  const optionEntries=shuffled([right,...chosen]);
+  return {entry,direction,chosenSense,optionEntries,answerIndex:optionEntries.indexOf(right)};
+}
+function begin(entries){
+ if(!entries.length)return;
+ const randomized=shuffled(entries);
+ activePool=WORDS.filter(x=>chosenUnits().includes(x.unit));
+ session=randomized.map((item,i)=>createQuestion(item,i%2===0?'en':'zh',activePool));
+ index=0;correct=0;records=[];answered=false;show('quiz');renderQuestion();
+}
+function beginNormal(){const pool=WORDS.filter(x=>chosenUnits().includes(x.unit));if(!pool.length)return;const val=$('questionCount').value;const n=val==='all'?pool.length:Math.min(Number(val),pool.length);begin(shuffled(pool).slice(0,n))}
+function updateStats(){const n=records.length;$('answeredNum').textContent=n;$('correctNum').textContent=correct;$('accuracyNum').textContent=n?Math.round(correct/n*100)+'%':'—'}
+function renderQuestion(){
+ answered=false;const q=session[index],zh=q.direction==='zh',word=q.entry;
+ $('qTag').textContent=`UNIT ${String(word.unit).padStart(2,'0')} · ${zh?'中翻英':'英翻中'}`;
+ $('qProgress').textContent=`第 ${index+1} / ${session.length} 題`;
+ $('pBarIn').style.width=`${index/session.length*100}%`;
+ $('pBar').setAttribute('aria-valuenow',Math.round(index/session.length*100));
+ $('qLead').textContent=zh?'請選出對應的英文單字或片語':'請選出正確的中文意思';
+ $('qWord').textContent=zh?q.chosenSense:word.en;
+ $('qPos').textContent=(POSES[word.pos]||'詞性')+' · '+word.pos;
+ const holder=$('options');holder.replaceChildren();
+ q.optionEntries.forEach((choice,k)=>{
+  const b=document.createElement('button');b.type='button';b.className='opt';
+  const key=document.createElement('span');key.className='optKey';key.textContent=names[k];
+  const txt=document.createElement('span');txt.className='optText';txt.textContent=zh?`${choice.entry.en} (${choice.entry.pos})`:choice.text;
+  b.append(key,txt);b.setAttribute('aria-label',names[k]+' '+txt.textContent);b.addEventListener('click',()=>choose(k));holder.append(b);
+ });
+ $('feedback').classList.add('hide');$('feedback').classList.remove('wrong');$('nextBtn').classList.add('hide');$('earlyBtn').classList.remove('hide');
+ updateStats();
+}
+function choose(choiceIndex){
+ if(answered)return;
+ answered=true;const q=session[index],isCorrect=choiceIndex===q.answerIndex;
+ const answer=q.optionEntries[q.answerIndex];const chosen=q.optionEntries[choiceIndex];
+ if(isCorrect)correct++;
+ records.push({q,choiceIndex,isCorrect});
+ Array.from($('options').children).forEach((b,i)=>{
+  b.disabled=true;if(i===q.answerIndex)b.classList.add('good');else if(i===choiceIndex)b.classList.add('bad');else b.classList.add('faded');
+ });
+ const zh=q.direction==='zh',answerText=zh?`${answer.entry.en} (${answer.entry.pos})`:answer.text;
+ $('feedback').classList.remove('hide');$('feedback').classList.toggle('wrong',!isCorrect);
+ $('feedbackTitle').textContent=isCorrect?'回答正確':'回答錯誤';
+ $('feedbackBody').textContent=isCorrect?`正確答案：${answerText}`:`正確答案：${answerText}`;
+ $('feedbackSource').textContent=`完整原始詞義：${q.entry.en} (${q.entry.pos})  ${q.entry.zh}`;
+ $('nextBtn').textContent=index===session.length-1?'查看成績 →':'下一題 →';
+ $('nextBtn').classList.remove('hide');$('earlyBtn').classList.add('hide');
+ $('pBarIn').style.width=`${(index+1)/session.length*100}%`;
+ $('pBar').setAttribute('aria-valuenow',Math.round((index+1)/session.length*100));
+ updateStats();
+}
+function advance(){if(!answered)return;if(index<session.length-1){index++;renderQuestion()}else finish()}
+function appendInfo(parent,cls,value){const e=document.createElement('div');e.className=cls;e.textContent=value;parent.append(e)}
+function getWrong(){return records.filter(x=>!x.isCorrect)}
+function finish(){
+ const n=records.length,wrong=getWrong();const pct=n?Math.round(correct/n*100):0;
+ $('finalPct').textContent=pct+'%';$('finalTotal').textContent=n;$('finalCorrect').textContent=correct;$('finalWrong').textContent=wrong.length;
+ $('resultNote').textContent=n===session.length?`本次完成 ${n} 題，英翻中與中翻英交錯出題。`:`提前結束，本次已作答 ${n} 題。`;
+ $('resultsTitle').textContent=pct===100&&n?'全部答對！':'測驗完成';
+ $('retryBtn').disabled=wrong.length===0;$('saveBtn').disabled=wrong.length===0;
+ $('wrongHead').textContent=wrong.length?`錯題整理（${wrong.length} 題）`:'錯題整理';
+ const list=$('wrongList');list.replaceChildren();
+ if(!wrong.length){appendInfo(list,'gloss','本次沒有答錯的題目。')}
+ wrong.forEach(r=>{
+  const d=document.createElement('div');d.className='wrongItem';
+  appendInfo(d,'word',`Unit ${r.q.entry.unit} · ${r.q.entry.en} (${r.q.entry.pos})`);
+  appendInfo(d,'gloss',`原始詞義：${r.q.entry.zh}`);
+  const picked=r.q.optionEntries[r.choiceIndex],right=r.q.optionEntries[r.q.answerIndex];
+  const zh=r.q.direction==='zh';
+  appendInfo(d,'answer',`題目：${zh?r.q.chosenSense:r.q.entry.en}　|　你的答案：${zh?picked.entry.en:picked.text}　|　正確：${zh?right.entry.en:right.text}`);
+  list.append(d);
+ });
+ show('results');
+}
+function wrongText(){
+ const wrong=getWrong();if(!wrong.length)return '';
+ const lines=['Unit 1–4 中英交錯測驗｜錯題整理',`本次答對 ${correct}/${records.length} 題`,`正確率：${Math.round(correct/records.length*100)}%`,''];
+ wrong.forEach((r,i)=>{const word=r.q.entry;const mine=r.q.optionEntries[r.choiceIndex],right=r.q.optionEntries[r.q.answerIndex],z=r.q.direction==='zh';lines.push(`${i+1}. Unit ${word.unit} · ${z?'中翻英':'英翻中'}`,`題目：${z?r.q.chosenSense:word.en}`,`你的答案：${z?mine.entry.en:mine.text}`,`正確答案：${z?right.entry.en:right.text}`,`完整詞義：${word.en} (${word.pos}) ${word.zh}`,'')});
+ return lines.join('\n');
+}
+function openExport(){
+ $('exportText').value=wrongText(); $('copyStatus').textContent='';
+ $('exportSheet').classList.remove('hide');
+}
+function closeExport(){$('exportSheet').classList.add('hide')}
+function downloadWrong(){
+ const contents=wrongText();if(!contents)return;
+ const url=URL.createObjectURL(new Blob(['\ufeff'+contents],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Unit1-4_錯題紀錄.txt';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ $('copyStatus').textContent='如瀏覽器沒有開始下載，請改用「複製文字」。';
+}
+function saveWrong(){
+ const contents=wrongText();if(!contents)return;
+ // Safari iOS can offer "Save to Files" through the native sharing sheet where available.
+ if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
+  const f=new File(['\ufeff'+contents],'Unit1-4_錯題紀錄.txt',{type:'text/plain'});
+  if(navigator.canShare({files:[f]})){
+   navigator.share({files:[f],title:'Unit 1–4 錯題紀錄'}).catch(err=>{if(!err||err.name!=='AbortError')openExport()});
+   return;
+  }
+ }
+ openExport();
+}
+function copyWrong(){
+ const box=$('exportText');box.focus();box.select();box.setSelectionRange(0,box.value.length);
+ let ok=false;
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(ok){$('copyStatus').textContent='已複製錯題文字。';return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(box.value).then(()=>{$('copyStatus').textContent='已複製錯題文字。'},()=>{$('copyStatus').textContent='請長按文字區域後選擇「複製」。'});
+ }else{$('copyStatus').textContent='請長按文字區域後選擇「複製」。'}
+}
+$('startBtn').addEventListener('click',beginNormal);
+$('nextBtn').addEventListener('click',advance);
+$('earlyBtn').addEventListener('click',()=>{if(confirm('要提前結束並查看目前的成績嗎？'))finish()});
+$('againBtn').addEventListener('click',()=>show('setup'));
+$('retryBtn').addEventListener('click',()=>{const wrong=getWrong();if(wrong.length)begin(wrong.map(r=>r.q.entry))});
+$('saveBtn').addEventListener('click',saveWrong);
+$('copyWrongBtn').addEventListener('click',copyWrong);
+$('downloadWrongBtn').addEventListener('click',downloadWrong);
+$('closeExportBtn').addEventListener('click',closeExport);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExport()});
+document.querySelectorAll('#unitGrid input').forEach(e=>e.addEventListener('change',poolChanged));
+document.addEventListener('keydown',e=>{
+ if(!$('exportSheet').classList.contains('hide')||$('quiz').classList.contains('hide')||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+ if(e.key==='Enter'&&answered){e.preventDefault();advance();return}
+ if(!answered){const i=names.indexOf(e.key.toUpperCase());if(i!==-1){e.preventDefault();choose(i)}}
+});
+poolChanged();
+})();
+</script>
+</body>
+</html>
