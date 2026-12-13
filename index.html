@@ -1,273 +1,339 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f4f7fb">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="format-detection" content="telephone=no">
-<title>Unit 1–4 中英交錯測驗 · iPhone / iPad</title>
+<title>ICDL 題庫練習</title>
 <style>
-:root{--ink:#14253a;--muted:#617288;--canvas:#f4f7fb;--line:#e2eaf3;--white:#fff;--primary:#385cdd;--primaryD:#2649c9;--mint:#007d65;--mintBg:#eafaf3;--rose:#ae3250;--roseBg:#fff0f3;--shadow:0 12px 38px rgba(32,55,94,.065)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.52;min-height:100vh}
-button,select,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.46}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9fb2ff;outline-offset:3px}
-.page{width:min(940px,calc(100% - 32px));margin:0 auto;padding:34px 0 65px}.masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}.smallcap{font-size:12px;letter-spacing:.16em;font-weight:750;color:var(--primary);text-transform:uppercase}.masthead h1{font-size:clamp(25px,4.5vw,38px);letter-spacing:-.035em;line-height:1.22;margin:7px 0 9px}.masthead p{color:var(--muted);margin:0;font-size:14px}.lozenge{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#e9f4ee;color:#276747;border:1px solid #d9ebdc;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:750;margin-top:4px}.lozenge i{display:block;width:7px;height:7px;background:#33a47b;border-radius:50%}
-.panel{background:var(--white);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);padding:clamp(20px,4.8vw,36px)}.panel+.panel{margin-top:18px}.sectionTitle{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 7px}.desc{font-size:14px;color:var(--muted);margin:0 0 24px}.fLabel{font-size:13px;font-weight:750;margin-bottom:10px;display:block}.unitGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.unitChip{position:relative;display:block;cursor:pointer}.unitChip input{position:absolute;opacity:0;pointer-events:none}.unitInner{padding:17px 12px;border:1.5px solid var(--line);background:#fbfcff;border-radius:14px;transition:.2s;display:flex;flex-direction:column;gap:3px}.unitChip input:checked+.unitInner{background:#edf2ff;border-color:#5471ea;box-shadow:inset 0 0 0 1px #5471ea}.unitChip input:focus-visible+.unitInner{outline:3px solid #9fb2ff;outline-offset:2px}.unitName{font-weight:800;font-size:15px}.unitCount{color:var(--muted);font-size:12px}.unitChip input:checked+.unitInner .unitCount{color:#3a54a3}.divider{height:1px;background:var(--line);margin:26px 0}.settingRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}.settingControl{display:block;width:100%;padding:12px 15px;border:1px solid #cdd9eb;background:white;border-radius:12px;color:var(--ink);font-size:15px}.settingFixed{display:flex;align-items:center;min-height:48px;padding:11px 14px;border:1px solid var(--line);background:#f8faff;border-radius:12px;color:#445b77;font-size:14px}.startRow{display:flex;align-items:center;justify-content:space-between;margin-top:27px;gap:15px}.hintLine{font-size:12px;color:var(--muted);max-width:420px}.btn{border:0;border-radius:13px;background:var(--primary);color:white;padding:13px 19px;font-weight:750;font-size:14px;transition:.18s}.btn:hover:not(:disabled){background:var(--primaryD);transform:translateY(-1px)}.btn.secondary{color:var(--ink);background:#eef2fa;border:1px solid #e2e8f5}.btn.secondary:hover:not(:disabled){background:#e0e8f8}.btn.ghost{background:transparent;border:1px solid #dce3f0;color:var(--muted)}.btn.ghost:hover:not(:disabled){background:#f2f6fc}.btnRow{display:flex;gap:10px;flex-wrap:wrap}.hide{display:none!important}
-.topStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.stat{padding:14px 17px;background:white;border:1px solid var(--line);border-radius:15px}.stat b{font-size:20px;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
-.quizHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}.qTag{font-size:12px;color:var(--primary);background:#edf2ff;border-radius:100px;padding:6px 10px;font-weight:800;letter-spacing:.025em}.progressText{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.bar{height:7px;width:100%;border-radius:99px;background:#eaf0f8;overflow:hidden;margin-bottom:27px}.barIn{height:100%;width:0%;background:var(--primary);border-radius:99px;transition:width .25s}.qLead{color:var(--muted);font-size:14px;font-weight:650;margin:0 0 8px}.qWord{font-size:clamp(30px,7vw,51px);font-weight:850;line-height:1.25;margin:0 0 5px;letter-spacing:-.035em;overflow-wrap:anywhere}.qPos{display:inline-block;background:#eef3f8;border-radius:7px;color:#5b7188;padding:2px 7px;font-weight:700;font-size:13px;margin:12px 0 19px}.optGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.opt{width:100%;border:1.5px solid #dce5f0;background:white;color:var(--ink);border-radius:13px;display:flex;align-items:center;gap:13px;text-align:left;padding:16px 15px;min-height:74px;transition:.15s}.opt:hover:not(:disabled){background:#f6f8ff;border-color:#7389e9}.opt:disabled{opacity:1;cursor:default}.optKey{flex-shrink:0;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#edf1f8;font-size:13px;font-weight:850;color:#59718d}.optText{font-size:16px;font-weight:670;line-height:1.4;overflow-wrap:anywhere}.opt.good{background:var(--mintBg);border-color:#44b99e}.opt.good .optKey{background:#cff1e4;color:#056750}.opt.bad{background:var(--roseBg);border-color:#e293a3}.opt.bad .optKey{background:#f9dce3;color:#a22444}.opt.faded{opacity:.48}.feedback{border-radius:13px;padding:16px 18px;margin-top:18px;border:1px solid #a9d6bf;background:#f0fbf4}.feedback.wrong{background:#fff3f4;border-color:#f0c2cc}.feedback b{display:block;font-size:15px;margin-bottom:5px}.feedback p{margin:0;font-size:14px;line-height:1.75}.feedback .source{font-size:13px;opacity:.85;margin-top:4px}.afterQ{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:23px}.kbTip{font-size:12px;color:#8492a5}
-.resultHero{display:flex;gap:22px;align-items:center;justify-content:space-between}.resultTitle{font-size:clamp(24px,5vw,34px);font-weight:850;line-height:1.3;margin:4px 0 8px}.resultMeta{color:var(--muted);font-size:14px}.scoreCircle{flex-shrink:0;width:126px;height:126px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#eaf0ff;border:10px solid #d8e2ff;color:#2449b7}.scoreCircle strong{font-size:31px;line-height:1}.scoreCircle small{font-weight:750;font-size:11px;margin-top:6px}.resultStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.resultStat{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:15px}.resultStat strong{display:block;font-size:22px}.resultStat small{color:var(--muted);font-size:12px}.wrongHead{margin-top:10px;border-top:1px solid var(--line);padding-top:23px;font-weight:850;font-size:17px}.wrongList{display:flex;flex-direction:column;gap:9px;max-height:560px;overflow:auto;margin:15px 0 21px}.wrongItem{border-radius:12px;border:1px solid var(--line);background:#fcfdff;padding:13px 15px}.wrongItem .word{font-weight:800;margin-bottom:4px}.wrongItem .gloss{color:#53657a;font-size:13px}.wrongItem .answer{color:var(--rose);font-size:13px;margin-top:5px}.footerNote{margin-top:20px;color:#8793a5;font-size:12px;text-align:center}
-@media(max-width:650px){.page{width:min(100% - 24px,940px);padding:24px 0 44px}.masthead{display:block}.lozenge{margin-top:13px}.unitGrid{grid-template-columns:repeat(2,1fr)}.settingRow{grid-template-columns:1fr;gap:18px}.startRow{flex-direction:column;align-items:stretch}.startRow .btn{width:100%}.optGrid{grid-template-columns:1fr}.opt{min-height:65px;padding:12px}.qWord{font-size:36px}.afterQ{flex-wrap:wrap}.afterQ .btn{width:100%}.kbTip{display:none}.resultHero{align-items:flex-start;gap:10px}.scoreCircle{width:103px;height:103px;border-width:7px}.scoreCircle strong{font-size:25px}.resultStats{gap:7px}.resultStat{padding:11px}.resultStat strong{font-size:20px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-/* Safari / iPhone / iPad compatibility */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{padding-top:env(safe-area-inset-top);-webkit-tap-highlight-color:transparent}
-button,select,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{appearance:none;-webkit-appearance:none;user-select:none;-webkit-user-select:none}
-.page{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
-.settingControl{font-size:16px;min-height:50px}
-.unitInner{min-height:62px}
-.btn{min-height:48px}
-.opt{min-height:66px}
-.iosNote{background:#f5f8ff;border:1px solid #dfE7fc;border-radius:12px;margin:19px 0 0;padding:12px 14px;color:#51637c;font-size:13px;line-height:1.6}
-.sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(12,24,41,.56)}
-.sheetCard{background:white;border-radius:22px;padding:18px;width:min(620px,100%);max-height:88dvh;overflow-y:auto;box-shadow:0 15px 70px rgba(0,0,0,.24)}
-.sheetTitle{font-size:20px;font-weight:800;margin:0 0 7px}
-.sheetCopy{font-size:13px;color:var(--muted);margin:0 0 12px}
-.sheetArea{display:block;width:100%;min-height:180px;max-height:35vh;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:14px;line-height:1.55;resize:vertical;background:#f8faff;color:var(--ink);-webkit-user-select:text;user-select:text}
-.sheetBtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.sheetBtns .btn{flex:1 1 125px}
-#copyStatus{font-size:12px;min-height:1.3em;margin-top:9px;color:var(--muted)}
-@media (hover:none){.opt:hover:not(:disabled){background:white;border-color:#dce5f0}.btn:hover:not(:disabled){transform:none}}
-@media(max-width:650px){.page{width:calc(100% - 24px);padding-top:22px}.panel{border-radius:20px}.qWord{font-size:clamp(29px,9vw,38px)}.optText{font-size:16px}.opt{padding:14px 12px;gap:11px}.afterQ{margin-top:17px}.feedback{margin-top:14px}.btnRow{width:100%}.btnRow .btn{flex:1 1 100%}.topStats .stat{padding:12px 10px}.topStats .stat b{font-size:19px}.resultHero{gap:9px}.resultTitle{font-size:23px}.scoreCircle{width:91px;height:91px}.scoreCircle strong{font-size:23px}}
-@media(max-width:370px){.scoreCircle{width:82px;height:82px;border-width:6px}.scoreCircle strong{font-size:21px}.unitInner{padding:13px 9px}.qWord{font-size:29px}}
+:root {
+  font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color: #142a2b; background: #edf4f1; line-height: 1.6;
+  --teal: #006354; --deep: #123c37; --muted: #465f5b; --line: #ccdcd5;
+  --correct: #16603b; --incorrect: #9e3029;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: var(--deep); color: white; }
+.wrap { max-width: 850px; margin: auto; padding: 0 22px; }
+.bar { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-size: 1.06rem; font-weight: 750; letter-spacing: .035em; }
+main.wrap { padding-top: 35px; padding-bottom: 55px; }
+h1,h2,h3,p { margin: 0; }
+h1 { font-size: clamp(1.85rem, 5vw, 2.7rem); line-height: 1.2; letter-spacing: -.035em; }
+h2 { font-size: 1.2rem; line-height: 1.45; }
+h3 { font-size: 1.03rem; font-weight: 720; overflow-wrap: anywhere; }
+p { overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.intro { display: grid; gap: 8px; margin-bottom: 24px; }
+.stack { display: grid; gap: 13px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.mode { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.mode p { font-size: .91rem; }
+.actions,.meta { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+button,input,select { font: inherit; }
+button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--deep); font-weight: 700; cursor: pointer; }
+button:hover:not(:disabled) { background: #ecf6f1; border-color: #80a598; }
+button:disabled { opacity: .48; cursor: default; }
+button.primary,button[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+button.primary:hover:not(:disabled),button[aria-pressed="true"]:hover { background: #004f43; }
+header button { background: transparent; color: white; border-color: #6d948a; }
+header button:hover:not(:disabled) { color: var(--deep); }
+button[hidden], [hidden] { display: none; }
+:focus-visible { outline: 3px solid #326ac4; outline-offset: 3px; }
+h1:focus, h2:focus { outline: none; }
+.search { width: min(100%, 400px); border: 1px solid #9bb2a9; border-radius: 9px; padding: 9px 12px; min-height: 44px; }
+.search-row { display: grid; gap: 5px; }
+.tag { display: inline-flex; align-items: center; color: var(--deep); background: #e2f0e9; border-radius: 30px; padding: 2px 10px; font-size: .83rem; font-weight: 700; }
+.question { display: grid; gap: 13px; min-width: 0; }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+legend { padding: 0; margin-bottom: 9px; font-size: .92rem; }
+.option { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; min-height: 46px; }
+.option input { flex: 0 0 auto; width: 18px; height: 18px; margin: 4px 1px 0 0; accent-color: var(--teal); }
+label.option { cursor: pointer; }
+fieldset:disabled label.option { cursor: default; }
+.option.selected { background: #edf7f4; border-color: #79a99b; }
+.option.correct { background: #e9f6ed; border-color: #a6cbb2; color: var(--correct); }
+.option.incorrect { background: #fff1ef; border-color: #e4b2ae; color: var(--incorrect); }
+.option + .option { margin-top: 7px; }
+.numeral { font-weight: 740; margin-right: 7px; }
+.feedback { font-weight: 700; }
+.correct-text { color: var(--correct); }
+.incorrect-text { color: var(--incorrect); }
+.quiz-nav { display: flex; justify-content: space-between; gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+progress { width: 100%; height: 10px; appearance: none; display: block; }
+progress::-webkit-progress-bar { background: #d7e7df; border-radius: 10px; }
+progress::-webkit-progress-value { background: var(--teal); border-radius: 10px; }
+progress::-moz-progress-bar { background: var(--teal); border-radius: 10px; }
+details.panel { padding: 13px 16px; }
+summary { cursor: pointer; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(44px,1fr)); gap: 6px; margin-top: 10px; }
+.grid button { padding: 3px; min-height: 39px; }
+.grid button.answered { background: #d9efe4; border-color: #9fbfb1; }
+.grid button[aria-current="step"] { outline: 2px solid var(--teal); outline-offset: -2px; }
+.score { font-size: 2.35rem; line-height: 1.2; color: var(--teal); font-weight: 800; }
+.small { font-size: .9rem; }
+@media (max-width: 520px) {
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  main.wrap { padding-top: 23px; }
+  .panel { padding: 15px; }
+  .mode .actions { width: 100%; }
+  .mode .actions button { flex: 1 1 auto; padding-inline: 10px; }
+}
 </style>
 </head>
 <body>
-<div class="page">
-<header class="masthead"><div><div class="smallcap">VOCABULARY PRACTICE · UNIT 01—04</div><h1>中英交錯選擇測驗</h1><p>依照原始單字表設計 · 400 筆詞條 · ABCD 四選一</p></div><span class="lozenge"><i></i>離線可使用</span></header>
-
-<section id="setup" class="panel" aria-labelledby="setupTitle">
-  <h2 class="sectionTitle" id="setupTitle">建立測驗</h2>
-  <p class="desc">選擇測驗範圍與題數。每次重新開始，都會隨機出題與排列答案。</p>
-  <span class="fLabel">選擇單元（可複選）</span>
-  <div class="unitGrid" id="unitGrid">
-    <label class="unitChip"><input type="checkbox" value="1" checked><span class="unitInner"><span class="unitName">Unit 1</span><span class="unitCount">100 筆詞條</span></span></label>
-    <label class="unitChip"><input type="checkbox" value="2" checked><span class="unitInner"><span class="unitName">Unit 2</span><span class="unitCount">100 筆詞條</span></span></label>
-    <label class="unitChip"><input type="checkbox" value="3" checked><span class="unitInner"><span class="unitName">Unit 3</span><span class="unitCount">108 筆詞條</span></span></label>
-    <label class="unitChip"><input type="checkbox" value="4" checked><span class="unitInner"><span class="unitName">Unit 4</span><span class="unitCount">92 筆詞條</span></span></label>
-  </div>
-  <div class="divider"></div>
-  <div class="settingRow">
-    <label><span class="fLabel">測驗題數</span><select id="questionCount" class="settingControl"><option value="10">10 題 · 快速練習</option><option value="20" selected>20 題 · 一般練習</option><option value="50">50 題 · 加強練習</option><option value="100">100 題 · 大量練習</option><option value="all">全部詞條（最多 400 題）</option></select></label>
-    <div><span class="fLabel">出題方式</span><div class="settingFixed">英翻中 → 中翻英 → 英翻中…</div></div>
-  </div>
-  <div class="startRow"><div class="hintLine" id="poolHint">目前選擇：400 筆詞條。中文有多個「；」分隔意思時，每題只隨機顯示一個。</div><button class="btn" id="startBtn" type="button">開始測驗　→</button></div>
-  <div class="iosNote">iPhone／iPad 適用。觸控即可作答，題庫內建於此檔，無須網路。若「檔案」App 只顯示不能操作的預覽，請使用可執行 JavaScript 的瀏覽器或 HTML 檢視器開啟。</div>
-</section>
-
-<section id="quiz" class="hide" aria-label="測驗區">
-  <div class="topStats" aria-live="polite"><div class="stat"><b id="answeredNum">0</b><span>已作答</span></div><div class="stat"><b id="correctNum">0</b><span>答對</span></div><div class="stat"><b id="accuracyNum">—</b><span>正確率</span></div></div>
-  <div class="panel">
-    <div class="quizHead"><span class="qTag" id="qTag">UNIT 1 · 英翻中</span><span class="progressText" id="qProgress">第 1 / 20 題</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pBar"><div id="pBarIn" class="barIn"></div></div>
-    <p class="qLead" id="qLead">請選出正確的中文意思</p><h2 class="qWord" id="qWord">—</h2><span class="qPos" id="qPos">名詞 n.</span>
-    <div class="optGrid" id="options" role="group" aria-label="選項 A 至 D"></div>
-    <div class="feedback hide" id="feedback" role="status" aria-live="polite"><b id="feedbackTitle"></b><p id="feedbackBody"></p><p class="source" id="feedbackSource"></p></div>
-    <div class="afterQ"><span class="kbTip">鍵盤快捷鍵：A、B、C、D 作答，Enter 下一題</span><div class="btnRow"><button type="button" id="earlyBtn" class="btn ghost">提前結束</button><button type="button" id="nextBtn" class="btn hide">下一題 →</button></div></div>
-  </div>
-</section>
-
-<section id="results" class="panel hide" aria-labelledby="resultsTitle">
-  <div class="resultHero"><div><div class="smallcap">YOUR RESULTS</div><h2 class="resultTitle" id="resultsTitle">測驗完成</h2><p class="resultMeta" id="resultNote"></p></div><div class="scoreCircle"><strong id="finalPct">0%</strong><small>正確率</small></div></div>
-  <div class="resultStats"><div class="resultStat"><strong id="finalTotal">0</strong><small>已作答</small></div><div class="resultStat"><strong id="finalCorrect">0</strong><small>答對</small></div><div class="resultStat"><strong id="finalWrong">0</strong><small>答錯</small></div></div>
-  <div class="btnRow"><button type="button" class="btn" id="retryBtn">重練錯題</button><button type="button" class="btn secondary" id="againBtn">重新選擇測驗</button><button type="button" class="btn ghost" id="saveBtn">儲存／分享錯題紀錄</button></div>
-  <h3 class="wrongHead" id="wrongHead">錯題整理</h3><div id="wrongList" class="wrongList"></div>
-</section>
-<footer class="footerNote">詞義依《本校英語輔導英文單字表》Unit 1–4 原文保留。原始資料中的用字不另行修改。</footer>
-</div>
-<section id="exportSheet" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
-  <div class="sheetCard">
-    <h2 class="sheetTitle" id="exportTitle">錯題紀錄</h2>
-    <p class="sheetCopy">可直接複製內容。也可下載 TXT 並儲存至「檔案」。</p>
-    <textarea id="exportText" class="sheetArea" readonly aria-label="錯題文字"></textarea>
-    <div class="sheetBtns">
-      <button type="button" id="copyWrongBtn" class="btn">複製文字</button>
-      <button type="button" id="downloadWrongBtn" class="btn secondary">下載 TXT</button>
-      <button type="button" id="closeExportBtn" class="btn ghost">關閉</button>
-    </div>
-    <div id="copyStatus" role="status" aria-live="polite"></div>
-  </div>
-</section>
-<script id="vocab-json" type="application/json">[[1,"army","n","軍隊；陸軍"],[1,"back","adj","背後的；後面的"],[1,"back","adv","向後地"],[1,"back","n","打包；背部"],[1,"back","v","使後退；支援"],[1,"blood","n","血；血液"],[1,"blood","v","使流血；使染血"],[1,"case","n","案件"],[1,"case","v","放入箱子"],[1,"data","n","資料；數據"],[1,"death","n","死亡"],[1,"drug","n","藥品"],[1,"drug","v","在…中下毒藥"],[1,"due","adj","應有的；合適的；到期的"],[1,"few","adj","一些"],[1,"first","adj","第一的"],[1,"first","adv","首先"],[1,"form","n","形狀；風格；表格；身體狀況"],[1,"form","v","形成；塑造"],[1,"fort","n","堡壘；城堡；要塞"],[1,"from","prep","從…"],[1,"gene","n","基因"],[1,"great","adj","重大的；不錯的"],[1,"great","adv","非常"],[1,"gun","n","槍"],[1,"hard","adj","困難的；堅硬的"],[1,"head","adj","首要的；前端的"],[1,"head","n","頭"],[1,"head","v","前進"],[1,"heart","n","心臟"],[1,"heart","v","使鼓舞；支持"],[1,"jeep","n","吉普車"],[1,"jet","n","戰鬥機；噴射機"],[1,"kind","adj","親切的；友善的"],[1,"kind","n","種類"],[1,"least","adv","最少地；最不"],[1,"least","n","最小"],[1,"left","adj","左邊的"],[1,"left","adv","向左地"],[1,"left","n","左邊"],[1,"legal","adj","合法的；法定的"],[1,"life","n","生活"],[1,"line","n","線"],[1,"list","n","清單；名冊"],[1,"lower","adj","下方的"],[1,"lower","v","降低"],[1,"mean","adj","惡毒的；小氣的"],[1,"mean","n","平均值；中間"],[1,"mean","v","表示…的意思"],[1,"MIA","abbr","任務中失踪"],[1,"model","adj","模範的；標準的"],[1,"model","n","模型；典範模特兒"],[1,"model","v","模仿；塑造"],[1,"order","n","命令；秩序"],[1,"order","v","點餐；命令"],[1,"per","n","每一；每"],[1,"place","n","地方"],[1,"point","n","看法；觀點；點"],[1,"point","v","指向；指出"],[1,"post","n","(監視)哨；(觀測)所"],[1,"POW","abbr","戰俘"],[1,"power","n","力量"],[1,"power","v","提供動力；驅動"],[1,"quite","adj","完全的；徹底的"],[1,"range","n","範圍；幅度；射程"],[1,"range","v","以…為範圍；延伸"],[1,"rate","n","比率；速度；等級；價格"],[1,"rate","v","評價；認為…是…"],[1,"real","adj","真正的"],[1,"real","adv","確實地；真正地"],[1,"real","n","現實；真實"],[1,"right","adj","右邊的；正確的"],[1,"right","n","權利"],[1,"right","v","糾正；扶正"],[1,"risk","n","冒險"],[1,"risk","v","冒…的危險"],[1,"role","n","角色"],[1,"saw","n","鋸"],[1,"saw","v","鋸斷；鋸成"],[1,"sense","n","感官；感覺"],[1,"space","n","空間"],[1,"still","adj","靜止的"],[1,"still","adv","仍然"],[1,"still","conj","然而；儘管如此"],[1,"still","n","寂靜；靜止"],[1,"still","v","使平靜；使靜止"],[1,"stuff","n","物；東西"],[1,"stuff","v","塞"],[1,"tank","n","水缸；貯水槽；坦克"],[1,"tax","n","稅金"],[1,"thus","adv","因此"],[1,"used","adj","習慣…的"],[1,"war","adj","戰爭的；軍事的"],[1,"war","n","戰爭"],[1,"war","v","參與戰爭；對抗"],[1,"while","conj","當..時"],[1,"while","v","度過"],[1,"will","n","意志"],[1,"yet","adj","尚未的；仍然的"],[1,"yet","conj","可是"],[2,"act","n","行為；法令"],[2,"act","v","主演；行動"],[2,"agree","v","同意"],[2,"base","n","基地"],[2,"basic","adj","基礎的；基本的"],[2,"bed","n","床"],[2,"bed","v","安置；嵌入"],[2,"bring","v","帶來"],[2,"build","v","蓋(房子)；建造"],[2,"chain","n","連鎖店；一連串；鏈"],[2,"chain","v","用鏈拴住"],[2,"chief","adj","最主要的"],[2,"chief","n","首領；機關首長"],[2,"claim","n","要求；主張"],[2,"claim","v","聲稱；要求"],[2,"coast","n","海岸；沿海地區"],[2,"coast","v","滑行；沿岸航行"],[2,"copy","n","副本"],[2,"copy","v","複製；抄襲"],[2,"court","n","法院"],[2,"court","v","追求；討好；設法獲得"],[2,"daily","adj","每日的"],[2,"daily","adv","每日地"],[2,"daily","n","日報"],[2,"dead","adj","死的"],[2,"evil","adj","邪惡的"],[2,"fair","adj","公平的"],[2,"fair","adv","公平地"],[2,"fair","n","市集；博覽會"],[2,"field","n","田地；牧場"],[2,"file","n","文件夾；卷宗；檔案"],[2,"file","v","歸檔；提出"],[2,"fine","adj","健康的；良好的"],[2,"fine","n","罰金"],[2,"fine","v","對…科處罰金"],[2,"firm","adj","堅固的；穩定的；堅定的"],[2,"firm","n","公司"],[2,"fresh","adj","新鮮的"],[2,"half","adj","一半的"],[2,"half","adv","一半地；相當地；有點"],[2,"half","n","一半"],[2,"hate","v","仇恨；憎恨"],[2,"heavy","adj","重的"],[2,"huge","adj","巨大的；龐大的"],[2,"kill","v","殺害"],[2,"laws","n","法律；規則"],[2,"link","n","連接；關連；關係"],[2,"lose","n","損失"],[2,"male","adj","雄性的；男子的"],[2,"male","n","男性；雄性"],[2,"march","n","進行曲；行軍"],[2,"march","v","行軍"],[2,"mouse","n","老鼠；滑鼠"],[2,"mouse","v","仔細尋找；偷偷摸摸地行動"],[2,"note","n","筆記；摘要"],[2,"note","v","注意；察覺"],[2,"pick","n","選擇"],[2,"pick","v","摘取；挑選"],[2,"press","n","新聞界；新聞媒體"],[2,"press","v","按；壓"],[2,"price","n","價格"],[2,"raise","v","舉起；抬起"],[2,"reach","n","可到的距離/範圍"],[2,"reach","v","抵達；達到"],[2,"rest","n","休息；剩餘；其他"],[2,"round","adj","圓形的"],[2,"round","adv","轉動地"],[2,"save","v","節省；拯救；保存"],[2,"seem","v","似乎"],[2,"share","n","份；配額；貢獻"],[2,"share","v","分擔；分享"],[2,"shot","n","注射"],[2,"shot","v","注射；射擊"],[2,"south","adj","南方的"],[2,"south","adv","朝南方"],[2,"south","n","南方"],[2,"space","v","間隔；分隔"],[2,"stage","n","時期；階段"],[2,"stage","v","上演"],[2,"star","n","星"],[2,"tend","v","易於…；傾向於…"],[2,"tough","adj","堅韌的；艱難的；難纏的"],[2,"trial","adj","試驗的；審判的"],[2,"trial","n","試驗；審判；考驗"],[2,"truth","n","實話；事實；實情"],[2,"usual","adj","平常的"],[2,"view","n","視野；風景；意見"],[2,"view","v","認為；視為"],[2,"voice","n","聲音；嗓子"],[2,"voice","v","講出；表達"],[2,"vote","n","投票；表決"],[2,"vote","v","選票；選舉"],[2,"watch","n","監視；手錶"],[2,"watch","v","看(電視)"],[2,"win","v","勝利；贏得"],[2,"wine","n","葡萄酒"],[2,"wish","n","願望"],[2,"wish","v","希望；願望"],[2,"worth","adj","值得…的"],[2,"worth","n","價值"],[3,"actress","n","女演員"],[3,"adopt","v","採用；收養"],[3,"afraid","adj","害怕的"],[3,"ally","n","友軍；盟友"],[3,"although","conj","雖然"],[3,"appear","v","出現"],[3,"apply","v","申請；應徵；應用"],[3,"as long as","pp","只要"],[3,"be able to","vp","能；會"],[3,"beef","n","牛肉"],[3,"bomb","n","炸彈"],[3,"bomb","v","投下炸彈"],[3,"brig","n","旅"],[3,"careful","adj","小心的"],[3,"carry","n","運輸；攜帶"],[3,"carry","v","運載；帶著"],[3,"cheap","adj","便宜的"],[3,"comb","n","梳子"],[3,"come to","vp","從昏迷中清醒"],[3,"correct","v","改正"],[3,"decide","v","決定"],[3,"different","adj","不同的"],[3,"draw","v","繪製；描寫"],[3,"dull","adj","遲鈍的；鈍的"],[3,"duty","n","責任；義務"],[3,"exact","adj","正確的；準確的"],[3,"excellent","adj","傑出的"],[3,"except","prep","除...之外"],[3,"exciting","adj","令人興奮的"],[3,"expensive","adj","昂貴的"],[3,"factory","n","工廠"],[3,"fail","v","失敗"],[3,"fall apart","vp","瓦解；失敗"],[3,"follow","v","遵守；跟隨"],[3,"gate","n","大門"],[3,"get rid of","vp","除去"],[3,"healthy","adj","健康的"],[3,"hurt","v","受傷"],[3,"important","adj","重要的"],[3,"in detail","pp","詳細地"],[3,"in general","pp","通常；一般地說"],[3,"item","n","細目；項目"],[3,"join","v","加入；連結"],[3,"keep from","vp","阻止；隱瞞；忍不住"],[3,"laugh at","vp","因…而發笑；嘲笑"],[3,"lay off","vp","解僱；裁員"],[3,"loud","adj","大聲的"],[3,"make sure","vp","確定"],[3,"minute","adj","微小的；詳細的；精細的"],[3,"minute","n","分鐘"],[3,"minute","v","記錄；記下"],[3,"mistake","n","錯誤；過失"],[3,"mix","v","混和；攙和"],[3,"notice","v","注意到；告知"],[3,"on sale","pp","上市的；減價；賤賣"],[3,"package","n","包裹"],[3,"pass","v","通過"],[3,"pass away","vp","過世；逝世"],[3,"pleasure","n","愉快；高興"],[3,"pleasure","v","使高興；使愉快"],[3,"popular","adj","流行的；受歡迎的"],[3,"prefer","v","較喜歡；寧願"],[3,"prepare","v","準備"],[3,"present","adj","現在的；出席的"],[3,"program","n","程式；節目"],[3,"program","v","編寫程序；設計計畫"],[3,"prove","v","證明；證實；結果為…"],[3,"put off","vp","延期"],[3,"quiz","n","測驗；考查"],[3,"rely on","vp","依靠；依賴；依仗"],[3,"repeat","v","重複；重做"],[3,"sharp","adj","鋒利的；尖的"],[3,"shock","n","震驚；打擊；電擊；休克"],[3,"shock","v","震驚；給予打擊；使受電擊"],[3,"shout","n","叫喊聲；歡呼聲"],[3,"shout","v","大叫；呼喊"],[3,"sight","adj","視力的；與視覺有關的"],[3,"sight","n","視覺；視力"],[3,"sight","v","看見；瞄準"],[3,"skilled","adj","熟練的"],[3,"soldier","n","士兵"],[3,"sore","adj","會痛的"],[3,"stand","n","主張；售貨攤"],[3,"stand","v","站立；站著"],[3,"station","v","配置於；佈署於；駐紮"],[3,"stick","n","棍子；手杖"],[3,"stick","v","堅守；黏住"],[3,"surprise","n","吃驚；驚訝"],[3,"tank","v","使失敗；使受損；徹底破產"],[3,"though","conj","雖然"],[3,"throw up","vp","嘔吐"],[3,"track","n","蹤跡；足跡；小徑"],[3,"turn off","vp","關掉"],[3,"turn on","vp","打開"],[3,"warm up","vp","熱身；熱車；暖身"],[3,"weak","adj","虛弱的"],[3,"weekend","n","週末"],[3,"wind","n","風"],[3,"wonder","n","奇蹟；奇景"],[3,"wonder","v","驚訝；想知道"],[3,"actor","n","男演員"],[3,"adult","n","成年人"],[3,"aid","n","輔助器具幫忙"],[3,"aid","v","幫忙；援助"],[3,"alive","adj","活著的"],[3,"apart","adv","分開地"],[3,"arm","v","武裝"],[3,"arms","n","軍械；軍備"],[4,"Asia","n","亞洲"],[4,"aside","adv","在旁邊"],[4,"board","n","董事會委員會；木板"],[4,"board","v","寄宿；乘坐"],[4,"brief","adj","短暫的；簡短的"],[4,"brief","n","簡報；摘要"],[4,"brief","v","對…做簡報"],[4,"camp","n","營地"],[4,"cash","n","現金；現款"],[4,"catch","n","捉；捕獲物"],[4,"catch","v","抓住；趕上"],[4,"check","n","測驗；檢查；支票；帳單"],[4,"check","v","檢查；檢驗"],[4,"club","adj","俱樂部的；集體的"],[4,"club","n","俱樂部；社團"],[4,"club","v","用棍子打"],[4,"crime","n","罪；罪行"],[4,"crime","v","犯下罪行"],[4,"debt","n","債務；債款"],[4,"die","n","模具；骰子"],[4,"die","v","死"],[4,"diet","n","飲食"],[4,"dress","n","洋裝"],[4,"dress","v","穿衣；穿正式的服裝"],[4,"drive","n","開車；驅動力"],[4,"drive","v","駕駛"],[4,"entry","n","進入；入口"],[4,"era","n","年代；紀元"],[4,"error","n","錯誤；差錯"],[4,"favor","n","恩惠；幫忙"],[4,"favor","v","支持；偏袒"],[4,"fire","v","開除"],[4,"force","n","力量；武力；兵力"],[4,"force","v","強迫"],[4,"glad","adj","高興的"],[4,"guide","n","導遊；引導；指導"],[4,"hole","n","洞"],[4,"hole","v","鑿洞"],[4,"host","n","主人"],[4,"host","v","招待客人；擔任主辦國(人)；當主持人"],[4,"judge","n","法官"],[4,"judge","v","判決；斷定"],[4,"lack","v","缺少；"],[4,"leave","v","離開"],[4,"major","adj","主要的"],[4,"major","n","少校"],[4,"major","v","主修"],[4,"mine","n","地雷；水雷"],[4,"minor","adj","次要的"],[4,"minor","n","未成年人"],[4,"minor","v","副修；選修"],[4,"occur","v","發生；出現；突然浮現"],[4,"odd","adj","奇數的；奇怪的"],[4,"offer","v","提供；提議"],[4,"ought","v","應該；應當"],[4,"pain","n","疼痛；痛苦；傷痛"],[4,"photo","adj","攝影的；照片的"],[4,"photo","n","相片"],[4,"photo","v","拍照；攝影"],[4,"plane","n","飛機"],[4,"pool","n","水池；池塘"],[4,"pool","v","集中；共用"],[4,"quiet","adj","沈默的"],[4,"quiet","n","安靜"],[4,"quiet","v","【美】安靜下來"],[4,"rain","n","雨水"],[4,"rain","v","下雨"],[4,"rapid","adj","快速的；急促的"],[4,"rapid","n","急流；湍流"],[4,"rare","adj","稀有的；罕見的"],[4,"rare","adv","很少地；不常地"],[4,"score","v","得分"],[4,"serve","v","為…服務"],[4,"shift","n","輪班(制)；變化"],[4,"shift","v","移動"],[4,"smart","adj","聰明的"],[4,"smart","n","劇痛；刺痛"],[4,"smart","v","感到刺痛；感到痛苦"],[4,"spot","adj","現場的；當場的"],[4,"spot","n","地點"],[4,"spot","v","發現；看見"],[4,"task","n","工作；任務"],[4,"trade","n","貿易；交易"],[4,"trade","v","作生意；交換"],[4,"unit","n","單位；單元"],[4,"upper","adj","較高的；上面的"],[4,"vast","adj","廣大的；數量龐大的"],[4,"vice","adj","副的；代理的"],[4,"vice","n","罪行；惡習"],[4,"wear","n","衣服；磨損"],[4,"wear","v","穿著；戴著"],[4,"wine","v","以酒食款待"]]</script>
+<header><div class="wrap bar"><span class="brand">ICDL 題庫練習</span><button id="home" type="button" hidden>回首頁</button></div></header>
+<main id="app" class="wrap"></main>
+<script type="application/json" id="bank">[{"id": 1, "text": "下列何者為網路犯罪(Cybercrime)？", "options": ["生物辨識(Biometric)", "網路釣魚(Phishing)", "消磁(Degaussing)", "加密(Encryption)"], "answer": [1]}, {"id": 2, "text": "下列何種對資料的威脅是屬於特殊情況？", "options": ["駭客(Hacking)", "水災(Floods)", "網路犯罪(Cybercrime)", "木馬程式(Trojans)"], "answer": [1]}, {"id": 3, "text": "關於雲端運算中的資料威脅，下列何者正確？", "options": ["資料儲存於雲端中可能更容易遭到肩窺偷看(Shoulder Surfing)", "個人資料儲存於雲端很容易被共享", "防火牆必須停用，才能存取雲端上的資料", "在未經過使用者允許下可複製或使用個人資料"], "answer": [3]}, {"id": 4, "text": "下列何者是預防詐騙的原因？", "options": ["為了限制瀏覽器的自動完成(Autocomplete)功能", "為了防止個人資料被未授權的存取", "為了確保生物特徵識別的安全", "為了維持檔案可以經由後門程式(Backdoor)存取"], "answer": [1]}, {"id": 5, "text": "下列何者不是社交工程(Social Engineering)會造成的直接結果?", "options": ["未授權的裝置存取", "未授權的資料收集", "網路詐騙", "減少雲端儲存空間"], "answer": [3]}, {"id": 6, "text": "下列何者是避免加密(Encryption)金鑰遺失的原因？", "options": ["會導致資料無法存取", "會導致無法更新網頁瀏覽器", "除了你以外，沒有人可存取資料", "可能會導致資料感染病毒"], "answer": [0]}, {"id": 7, "text": "下列何種方式可用來隱藏惡意軟體(Malware)？", "options": ["消磁(Degaussing)", "銷毀(Shredding)", "防火牆(Firewalls)", "隱藏程序(Rootkits)"], "answer": [3]}, {"id": 8, "text": "關於間諜軟體的描述，下列何者最佳？", "options": ["未經過使用者同意擅自蒐集使用者瀏覽器紀錄之資訊的一種惡意軟體(Malware)", "可監控電腦中任何的可疑活動且能警告使用者的軟體", "可自動撥打電話號碼的裝置", "在未授權下試圖進行監控行為的軟體"], "answer": [0]}, {"id": 9, "text": "關於殭屍網路(Botnet)的敘述，下列何者為佳？", "options": ["一種防止非法或非必要的通訊軟體", "一種提供用戶可免費使用的軟體", "為了進行惡意行為而存在的電腦群組網路", "可自動撥打電話號碼的裝置"], "answer": [2]}, {"id": 10, "text": "下列何種作法能減少惡意軟體(Malware)的威脅？", "options": ["開啟未知來源的附件檔案", "讓應用程式可以執行巨集指令(Macros)", "定期進行資料備份", "保持軟體更新至最新版本"], "answer": [3]}, {"id": 11, "text": "下列關於檔案被移至隔離區的敘述何者正確？", "options": ["這些可能是已消磁的檔案", "這些在低安全性設定情況下可以執行巨集指令的檔案", "這些是需要被安裝於系統中的可執行檔", "這些是被判斷為可疑的檔案"], "answer": [3]}, {"id": 12, "text": "關於WLAN的敘述，下列何者正確？", "options": ["小型地域的電腦可透過無線網路(Wireless Network)連接", "在大範圍地域中互相連結的電腦群組", "小型地域的電腦可透過有線網路(Wired Network)連接", "從遠端位置進行安全網路存取的私有網路"], "answer": [0]}, {"id": 13, "text": "當存取網路時，可能會產生下列何種直接的安全潛在問題？", "options": ["網頁瀏覽暫存檔案會被刪除", "存取你的檔案時需要用解密金鑰", "未授權存取資料的風險", "於網路上存取資料需要經由後門程式(Backdoor)存取"], "answer": [2]}, {"id": 14, "text": "關於防火牆(Firewall)的功能，下列敘述何者最佳？", "options": ["用於破解密碼", "用於掃描所有連上網路的所有設備", "用於防止未授權的外部使用者存取網路", "用於防止未授權的內部使用者存取網路"], "answer": [2]}, {"id": 15, "text": "下列關於個人識別碼(PIN碼)的敘述何者為佳？", "options": ["給予授權使用者一個獨一無二的名字", "證明身分或取得資料存取權限的一組密碼", "兩個或以上的獨立憑證組合", "透過行動裝置上可使用的個人熱點"], "answer": [1]}, {"id": 16, "text": "下列何者有助於預防未授權的資料存取？", "options": ["加密(Encryption)", "鍵盤側錄程式(Keystroke Logging)", "肩窺偷看(Shoulder Surfing)", "網路釣魚(Phishing)"], "answer": [0]}, {"id": 17, "text": "下列何者為密碼管理軟體的功能？", "options": ["移除行動裝置上的病毒", "安全地加密檔案", "將多組帳號密碼儲存與同一個地方", "為壓縮的檔案加入密碼"], "answer": [2]}, {"id": 18, "text": "關於密碼編製，下列何者是良好的例子？", "options": ["SmithJ", "JaneSmith", "J$mith_30", "300156"], "answer": [2]}, {"id": 19, "text": "關於加密電子郵件優點的敘述，下列何者為佳?", "options": ["可允許自動儲存附件", "可確保電子郵件更快到達", "可檢驗電子郵件並無夾帶可執行檔案", "可降低電子郵件被非授權存取的風險"], "answer": [3]}, {"id": 20, "text": "當在瀏覽社群網站時，你應該警覺以下何種危害？", "options": ["不小心地加密了您所有的個人資料", "惡意公開了您的個人資料", "客製化您的個人資料版面", "您的個人資料受到大量的危險"], "answer": [1]}, {"id": 21, "text": "下列何者為網路電話(Voice over IP)安全性上的弱點？", "options": ["解密(Decryption)", "重新格式化(Reformatting)", "加密(Encryption)", "竊聽(Eavesdropping)"], "answer": [3]}, {"id": 22, "text": "有一種設備是使用GPS功能來追蹤與搜尋指定裝置的移動位置，試問為下列何者？", "options": ["定位裝置", "資訊搜尋(Information Diving)", "撥號軟體(Dialler)", "設備許可權(Device Permission)"], "answer": [0]}, {"id": 23, "text": "將裝置中的資料永久刪除的理由，下列何者是最重要的？", "options": ["確保資料不會被重新救回", "確保資料只可以被後門程式(Backdoor)重新取得", "確保需要有加密金鑰(Encryption Key)才能檢索資料", "當在瀏覽網頁時，確保網頁暫存資料(Cookies)是不會被儲存"], "answer": [0]}, {"id": 24, "text": "下列敘述何種方式不能確實的永久清除資料？", "options": ["將檔案移至資源回收桶中", "消磁(Degaussing)", "銷毀資料", "透過破壞性的的公用程式來毀壞資料"], "answer": [0]}, {"id": 25, "text": "下列何者不會對資料產生威脅？", "options": ["服務供應商", "網路防火牆(Firewall)", "約聘人員", "內部員工"], "answer": [1]}, {"id": 26, "text": "下列何種威脅屬於特殊情況？", "options": ["駭客(Hacking)", "水災(Floods)", "網路犯罪(Cybercrime)", "木馬程式(Trojans)"], "answer": [1]}, {"id": 27, "text": "下列哪個資訊安全特性是指資料可於一定時間內存取？", "options": ["可用性(Availability)", "完整性(Integrity)", "鑑別性(Authenticity)", "機密性(Confidentiality)"], "answer": [0]}, {"id": 28, "text": "下列關於資料控制者(data controller)的描述何者為佳?", "options": ["提供個人資料給其他組織進行資料處理的個體", "透過間諜軟體控制使用者資料的人或組織", "可控制或使用個人資料內容的人或組織", "瀏覽網頁時儲存在電腦硬碟上的網頁暫存紀錄(Cookie)"], "answer": [2]}, {"id": 29, "text": "下列何者不是社交工程(Social Engineering)的直接結果?", "options": ["未授權的裝置存取", "未授權的資料收集", "網路詐欺", "減少雲端儲存空間"], "answer": [3]}, {"id": 30, "text": "關於加密資料的敘述，下列何者正確？", "options": ["加密資料未解密時便可讀取", "開啟防火牆時無法解密資料", "沒有使用正確的方式就無法讀取加密資料，例如使用加解密金鑰", "加密資料更可能包含惡意軟體"], "answer": [2]}, {"id": 31, "text": "下列對於電腦病毒的行為描述何者最佳？", "options": ["電腦病毒於網路上的散播需要透過人為操作", "電腦病毒透過自行複製的方式，並且散播至電子郵件(E-mail)清單上的每位聯絡人", "電腦病毒偽裝成有用的軟體，一旦安裝後便會破壞電腦", "電腦病毒不需要人為操作即可在網路上進行複製"], "answer": [0]}, {"id": 32, "text": "關於防毒軟體(Anti-virus software)的行為描述，下列何者為佳?", "options": ["搜尋有無駭客攻擊", "監控網路資料流以偵測威脅", "監控使用網路的時間", "掃描電腦以偵測惡意檔案"], "answer": [3]}, {"id": 33, "text": "下列對於廣域網路的敘述何者為佳？", "options": ["可允許本地安全存取的私有網路(Private Network)", "在大型區域內互相連接的電腦群組", "在小型區域內互相連接的電腦群組", "需要透過Wi-Fi存取的網路"], "answer": [1]}, {"id": 34, "text": "下列何者是無線安全的一種類型？", "options": ["竊聽(Eavesdropping)", "隱藏無線網路名稱(服務群集標籤, SSID)", "後門存取(Backdoor access)", "鍵盤測錄(Keystroke logging)"], "answer": [1]}, {"id": 35, "text": "下列關於PIN的敘述何者為佳？", "options": ["給予授權使用者一個獨一無二的名字", "證明身分或取得資料存取權限的一組密碼", "兩個或以上的憑證組合", "透過行動裝置上可使用的個人熱點"], "answer": [1]}, {"id": 36, "text": "下列關於網路帳號的使用何者為佳？", "options": ["帳號不使用時應登出", "最好永遠不要被鎖定", "密碼只使用數字組合", "密碼應該跟自己的組員分享"], "answer": [0]}, {"id": 37, "text": "下列何者為密碼管理軟體的功能？", "options": ["移除行動裝置上的病毒", "安全地加密檔案", "儲存多組帳號密碼於同一個地方", "為壓縮的檔案加入密碼"], "answer": [2]}, {"id": 38, "text": "你第一次使用線上網路銀行進行電子帳單繳費 當你進行繳費時應注意下列哪個事項？", "options": ["網頁及網路連結是安全的", "啟用資料破壞的工具軟體", "電腦透過cable lock確保安全", "網頁的下載紀錄已經刪除"], "answer": [0]}, {"id": 39, "text": "關於加密電子郵件之優勢的敘述，下列何者為佳?", "options": ["可允許自動儲存附件", "可確保電子郵件更快到達", "可檢驗電子郵件並無夾帶可執行的檔案", "可降低電子郵件被擅自存取的風險"], "answer": [3]}, {"id": 40, "text": "你的同事寄給你一封電子郵件，其主旨名稱為“review please”。這封郵件並未包含任何內容，只有一個巨集指令的附件。當開啟此附件，可能會產生何種後果，下列敘述何者正確？", "options": ["開啟檔案後可能會將硬碟資料進行消磁", "此檔案可能是誘騙的檔案", "沒有加密金鑰，就無法開啟檔案", "電腦可能會受到惡意軟體(Malware)的威脅"], "answer": [3]}, {"id": 41, "text": "當在瀏覽社群網站時，你應該注意以下何種威脅？", "options": ["不小心加密您所有的個人資料", "惡意公開您的個人資料", "客製化您的個人資料版面", "大量傷害您的個人資料"], "answer": [1]}, {"id": 42, "text": "你收到從社群網站的朋友的一則訊息，其訊息包含種族主義和威脅性的內容。你應該如何處理，請選出下列最合適的敘述？", "options": ["向相關單位呈報如警察局", "回覆這則訊息，並且安排與這位用戶見面", "向國家級預防惡意軟體機構回報", "刪除訊息並且關閉你的帳戶"], "answer": [0]}, {"id": 43, "text": "當使用網路電話(Voice over IP，VoIP)時，下列何者可確保其機密性？", "options": ["不公開重要資訊", "確保你安裝廣告軟體(adware)", "確保你的防火牆是關閉的", "不使用加密(encryption)"], "answer": [0]}, {"id": 44, "text": "從非官方應用程式商店下載應用程式，可能會產生何種結果？", "options": ["應用程式可能有隱藏成本(hidden costs)", "應用程式將肩窺攻擊(shoulder surfing)降至最少", "應用程式將不會解鎖你的鎖定機制(cable lock)", "應用程式的品質總是優良的"], "answer": [0]}, {"id": 45, "text": "有一種設備使用 GPS功能且能允許你追蹤，試問為下列何者？", "options": ["定位裝置", "資訊搜尋(Information diving)", "撥號軟體(Dialler)", "設備許可權(Device permission)"], "answer": [0]}, {"id": 46, "text": "下列何者用來保護裝置上的資料不會遺失？", "options": ["消磁(Degaussing)", "備份程序", "個人熱點", "資料搜尋(Information diving)"], "answer": [1]}, {"id": 47, "text": "關於永久刪除裝置中的資料的原因，下列何者是最重要的？", "options": ["確保資料不會被重新找回", "確保資料可以被後門程式(Backdoor)重新找回", "確保需要加密金鑰(Encryption key)才能檢索資料", "當在瀏覽網頁時，確保網頁暫存資料(cookies)是不會被儲存的"], "answer": [0]}, {"id": 48, "text": "下列何者可能是資料的意外威脅？", "options": ["人為因素(Human Factor)", "使用異地(Off-site)備援儲存服務", "使用安全的生物辨識(Biometrc)技術進行存取控制", "肩窺攻擊(Shoulder Surfing)"], "answer": [1]}, {"id": 49, "text": "關於資訊安全特性中的「機密性(Confidentiality)」，下列何者為最佳之敘述？", "options": ["確保被保護的資料只能被認可的一方存取", "保護資料防止未經授權地使用或公開", "未經授權不可隨意修改資料", "需要資料時可供存取"], "answer": [1]}, {"id": 50, "text": "下列何者不是保護裝置上所儲存的公司資訊的常見原因？", "options": ["確保客戶資料不會被竊取", "保護公司資訊不被蓄意破壞", "保護客戶預防詐騙", "支援外部來源存取網路"], "answer": [3]}, {"id": 51, "text": "下列何者為預防加密(Encryption)金鑰遺失的原因？", "options": ["可能導致資料無法存取", "將無法更新網頁瀏覽器", "除了你以外，沒有人可存取資料", "可能會導致資料感染病毒"], "answer": [0]}, {"id": 52, "text": "下列何種方式可能導致惡意程式入侵電腦裝置？", "options": ["清除網頁暫存紀錄(Cookies)", "巨集指令(Macros)", "後門程式(Backdoor)", "冒名手法(Pretexting)"], "answer": [2]}, {"id": 53, "text": "關於間諜軟體的描述，下列何者最佳？", "options": ["未經過使用者同意擅自蒐集使用者瀏覽器紀錄之資訊的一種惡意軟體(Malware)", "可監控於電腦中的任何特別活動，且能警告使用者的軟體", "可自動撥打電話號碼的裝置", "在未授權下試圖進行監控行為的軟體"], "answer": [0]}, {"id": 54, "text": "關於防毒軟體(Anti-virus Software)的敘述，下列何者正確？", "options": ["防毒軟體應該只能由網路管理者進行安裝", "行動裝置應該安裝防毒軟體", "當行動裝置存取無線網路時，應先暫停防毒軟體運作", "防毒軟體應只安裝於一台網路電腦裡"], "answer": [1]}, {"id": 55, "text": "關於使用過時且不支援的軟體可能產生的風險，下列何者正確？", "options": ["安全漏洞使得感染惡意程式風險增加", "軟體可能無法存取社群網路的帳戶", "軟體可能嘗試消磁硬碟資料", "增加無法連線上網的風險"], "answer": [0]}, {"id": 56, "text": "當存取網路時，可能會產生下列何種安全潛在問題？", "options": ["刪除網頁暫存紀錄(Cookies)", "側錄(Skimming)", "銷毀(Shredding)", "隱私議題"], "answer": [3]}, {"id": 57, "text": "關於防火牆(Firewall)的功能，下列敘述何者最佳？", "options": ["用於破解密碼", "用於掃描所有連上網路的所有設備", "用於防止未授權的外部使用者存取網路", "用於防止未授權的內部使用者存取網路"], "answer": [2]}, {"id": 58, "text": "當使用未受保護的無線網路上網時，有可能會面臨何種安全威脅？", "options": ["加密檔案不能分享於網路上", "每一次存取網路都需要新的密碼", "可能會產生中間人攻擊(Middle Attack)", "數位簽章(Digital Signature)不能被發送"], "answer": [2]}, {"id": 59, "text": "下列何者有助於預防未授權的資料存取？", "options": ["加密(Encryption)", "鍵盤側錄程式(keystroke Logging)", "間窺攻擊(Shoulder Surfing)", "網路釣魚(Phishing)"], "answer": [0]}, {"id": 60, "text": "關於動態密碼(One-time Password，OTP)的敘述，下列何者正確？", "options": ["當忘記登入密碼時，可證明使用者的身分", "由使用者建立以確保記住密碼", "是一種持續進行的攻擊", "動態密碼的安全性高於傳統密碼"], "answer": [3]}, {"id": 61, "text": "當你在登入本身的帳號而被拒絕，你發現身份可能已被竊取或更改，試問可能竊取身份的方法為何？", "options": ["側錄(Skimming)", "資訊搜尋(Information Diving)", "銷毀(Shredding)", "網路釣魚(Phishing)"], "answer": [1]}, {"id": 62, "text": "你是兩個青少年的家長，且在家中經常使用平板。你想要透過上網過濾軟體來管理青少年在平板上的使用，下列何者不是上網過濾軟體的功能？", "options": ["限制網路上可存取的內容", "限制存取不合適的社交網站", "管制網路存取的時間", "啟用設備能夠將資料分享於其他裝置設備的功能"], "answer": [3]}, {"id": 63, "text": "關於數位簽章(Digital Signature)的敘述，下列何者較佳？", "options": ["將網頁重新導向至仿冒的網站", "將電子郵件(E-mail)解密所需的金鑰", "接收方能指出訊息是由一個已知的傳送方所建立的", "意指能包含簽名於電子郵件(E-mail)底部的一種複雜方法"], "answer": [2]}, {"id": 64, "text": "你正在完成一份機密報告，但需要一些意見才能有助於完成整份文件，請問應該怎麼做？", "options": ["寄送電子郵件(E-mail)給你的朋友，請他們檢視附件中的草案文件", "寄送電子郵件(E-mail)給你的主管，詢問他是否可以檢視草案文件", "將整份文件公開至開放式的企業群組，並向該群用戶中徵詢意見", "將整份文件公開於社群網站並且徵詢意見"], "answer": [1]}, {"id": 65, "text": "下列何者為網路電話(Voice over IP)安全性上的弱點？", "options": ["解密(Decryption)", "重新格式化(Reformatting)", "加密(Encryption)", "竊聽(Eavesdropping)"], "answer": [3]}, {"id": 66, "text": "若從非官方應用程式商店下載應用程式，則可能會導致發生何種結果？", "options": ["應用程式可能會增加肩窺攻擊(Shoulder Surfing) 的風險", "應用程式的品質總是良好的", "應用程式將不能存取任何裝置檔案", "應用程式品質可能是劣質的"], "answer": [3]}, {"id": 67, "text": "關於行動裝置上的隱私性，下列敘述何者正確？", "options": ["應用程式能夠取出儲存於行動裝置上的圖片", "應用程式能夠找出網路釣魚(Phishing)攻擊，並且向相關機構報告", "行動裝置上的應用程式能找出消磁(Degaussing)工具", "行動裝置上的應用程式可找出巨集程式(Macros)"], "answer": [0]}, {"id": 68, "text": "關於cable locks的目的，下列敘述何者最佳？", "options": ["為了在廣域網路中安裝裝置", "為了改善無線網路(Wi-Fi)的密碼安全性", "為了改善裝置的實體安全", "為了提供寬頻網路的存取"], "answer": [2]}, {"id": 69, "text": "網路行銷及網拍產品的特質為下列哪些？", "options": ["網站環境具有親和力", "可靠度高", "產品數位化", "產品價位較低"], "answer": [0, 3]}, {"id": 70, "text": "現今即時通訊軟體相當普遍，市面上可使用即時通訊軟體的設備為下列哪些？", "options": ["電腦", "手機", "掌上型遊樂器（如PSP）", "傳統電視機"], "answer": [0, 1, 2]}, {"id": 71, "text": "下列哪些情況是違法的？", "options": ["設立色情網站", "網路上販賣FM2、搖頭丸等禁藥", "散佈自己拍攝的照片", "將木馬程式植入網站，竊取別人電腦中的資料"], "answer": [0, 1, 3]}, {"id": 72, "text": "關於雲端運算這個名詞，下列敘述哪一項錯誤？", "options": ["學者及科學家根據該技術而發明的名詞", "使用Visio時用「雲」的圖示，偶然發明的名詞", "又稱「雲計算」", "手持設備也可以使用這個技術"], "answer": [0]}, {"id": 73, "text": "下列哪一項不是雲端運算的必要基礎？", "options": ["網路", "儲存", "運算資源（如伺服器或虛擬化技術）", "終端設備"], "answer": [3]}, {"id": 74, "text": "電腦程式著作之著作財產權，存續至著作公開發表後幾年？", "options": ["20年", "30年", "50年", "100年"], "answer": [2]}, {"id": 75, "text": "關於遠端管理的安全，下列敘述哪一項錯誤？", "options": ["協定（Protocol）的設計缺陷造成安全風險", "缺乏強健的憑證是主要的威脅", "遠端桌面協定（Remote Desktop Protocol, RDP）存在相當程度的安全風險，可利用VPN（Virtual Private Network）來增加安全性", "使用Telnet相較於SSH來得安全"], "answer": [3]}, {"id": 76, "text": "關於防火牆的應用，下列敘述哪一項正確？", "options": ["使用過濾性火牆（Filter）將內部與外部網路完全區隔開來，比使用代理性火牆（Proxy）更加安全", "使用過濾性火牆（Filter）提高網路的存取速度，因為它將資料儲存在快取區（Cache）裡，在需要相同資料的情況下，無需從外部網路重複傳遞", "使用防火牆管理封包是否放行與否，同時也將通過的封包送至指定的目的地位址", "防火牆依照封包的來源、目的地位址、協定及通訊埠口（Port）等因素進行判斷並透過一系列的規則來決定封包的處理方式"], "answer": [3]}, {"id": 77, "text": "Hadoop在Apache基金會網站中有其他的開放原始碼套件，組成一個Hadoop生態體系（Hadoop Ecosystem），其具備下列哪些能力？", "options": ["HBase", "Hive", "Pig", "Mahout"], "answer": [0, 1, 2, 3]}, {"id": 78, "text": "行動裝置具有移動性，所連接網際網路時可運用所謂的行動IP（Mobile IP）技術，關於此技術運作原理，下列敘述哪些錯誤？", "options": ["在行動IP的技術中行動裝置沒有固定的IP位址", "在行動IP的技術中行動裝置可以有固定的IP位址", "在行動IP的技術中行動裝置可以透過一個固定的IP位址與一個暫時的位址來連接網際網路", "在行動IP的技術中行動裝置只能在同一個ISP的管理範圍內移動"], "answer": [0, 3]}, {"id": 79, "text": "下列哪一項瀏覽器不支援私密瀏覽（Private Browsing）功能？", "options": ["Microsoft IE 9", "Google Chrome", "Mozilla Firefox", "目前主流瀏覽器均支援"], "answer": [3]}, {"id": 80, "text": "關於網路社群網站的認知，下列敘述哪一項正確？", "options": ["應該完全相信社群網站的隱私權設定，在其網站上的資料不會外洩或被更改", "隱私權設定會經由應用程式將社群網站串連在一起，只要曾登入過的社群網站，其隱私權設定一定相同", "應嚴加控管社群網站的隱私設定，不適合利用網路社群網站傳輸銀行帳號或個人資料", "我的社群網站資料被外洩，一定可以向網站經營者請求因為資料外洩造成損害的賠償"], "answer": [2]}, {"id": 81, "text": "在無線區域網路IEEE 802.11的標準中，下列哪一個協定標準所支援的資料傳輸速率最高？", "options": ["802.11b", "802.11a", "802.11n", "802.11g"], "answer": [2]}, {"id": 82, "text": "下列哪一項不是網頁使用CSS的主要目的？", "options": ["套用樣式", "相容於各種瀏覽裝置", "可快速變更頁面外觀", "加快網頁載入速度"], "answer": [3]}, {"id": 83, "text": "下列哪一項通訊協定主要功能是自動分配IP位址與相關參數？", "options": ["DNS（Domain Name System）", "DHCP（Dynamic Host Configuration Protocol）", "ARP（Address Resolution Protocol）", "SNMP（Simple Network Management Protocol）"], "answer": [1]}, {"id": 84, "text": "使用Gmail撰寫新郵件時，郵件內容的編輯格式可採用下列哪些格式？", "options": ["純文字格式", "RTF格式", "HTML格式", "XML格式"], "answer": [0, 1]}, {"id": 85, "text": "您可以透過下列哪些存取協定，將郵件從Gmail伺服器下載至您的電腦，讓您在離線狀態下也能使用Microsoft Outlook或Thunderbird等程式來存取郵件？", "options": ["POP", "IMAP", "SMTP", "HTTP"], "answer": [0, 1]}, {"id": 86, "text": "IE 9的網際網路選項安全性中，可將網站分為數種安全性設定區域，下列安全性設定區域哪些正確？", "options": ["遠端外部網路", "近端內部網路", "信任的網站", "不信任的網站"], "answer": [1, 2]}, {"id": 87, "text": "Google的雲端文件服務平台強調能提供個人可以和其他人，或者一個團隊成員，共同在線上進行即時的編寫動作，這樣的平台通稱為下列哪一項？", "options": ["協作平台（Collaboration Platform）", "專案平台（Project Platform）", "網路服務平台（Web Services Platform）", "內容平台（Content Platform）"], "answer": [0]}, {"id": 88, "text": "下列哪一項不是原生架構（Bare Metal）的最大特色？", "options": ["支援硬體種類較少", "Hypervisor消耗的資源（Overhead）較少", "支援的企業功能較少", "全球的裝機量較少"], "answer": [2]}, {"id": 89, "text": "使用者可透過下列哪些軟體使用Facebook？", "options": ["Microsoft IE", "智慧型手機App", "Telnet工具", "PhotoShop"], "answer": [0, 1]}, {"id": 90, "text": "著名的網路書店亞馬遜（Amazon）也是虛擬化服務的主要供應商，其Amazon EC2（Amazon Elastic Compute Cloud）提供下列哪一項類型的虛擬化服務？", "options": ["SaaS（Software as a Service）", "PaaS（Platform as a Service）", "IaaS（Infrastructure as a Service）", "StaaS（Storage as a Service）"], "answer": [2]}, {"id": 91, "text": "關於曾經衝擊全球的「Melissa」及「ILOVEYOU」病毒，下列敘述哪一項錯誤？", "options": ["藉由Email主動散播", "透過微軟的電子郵件軟體Outlook及Outlook Express散播", "用VBS（Visual Basic Script）撰寫", "會摧毀電子郵件的內容"], "answer": [3]}, {"id": 92, "text": "關於Microsoft IE，下列敘述哪一項錯誤？", "options": ["全名稱為Microsoft Internet Explorer", "有分x86及x64版本", "內建在不同版本Windows中的IE版本也不同", "在所有的電腦及手機上都有其版本"], "answer": [3]}, {"id": 93, "text": "不論是寄居架構（Hosted）或原生架構（Bare Metal），所有虛擬化產品都需要下列哪一項功能而達成虛擬化？", "options": ["主機作業系統（Host OS）", "虛擬機作業系統（Guest OS）", "Hypervisor", "虛擬機（Virtual Machine, VM）"], "answer": [2]}, {"id": 94, "text": "雲端運算目前的特色不包含下列哪一項？", "options": ["高可擴充性", "高安全性", "隨需服務", "高延展性"], "answer": [1]}, {"id": 95, "text": "寄居架構（Hosted）需要一個作業系統作為底層，其底層稱之為下列哪一項？", "options": ["主機作業系統（Host OS）", "虛擬機作業系統（Guest OS）", "Hypervisor", "虛擬機（Virtual Machine, VM）"], "answer": [0]}, {"id": 96, "text": "當程式設計師將原來本機的資料庫換成平台即服務（Platform as a Service, PaaS）的資料庫時，下列敘述哪一項錯誤？", "options": ["只需將連接資料庫的程式碼換成PaaS的位置，不需太多更動", "大部分的程式碼均不需要重製", "如果是指令稿式的程式，程式必須重新編譯", "目前大部分平台都提供了眾多應用程式介面（Application Programming Interface, API）幫助使用者移植程式"], "answer": [2]}, {"id": 97, "text": "在Microsoft IE中從伺服器端重新載入指定的網頁，正確動作為下列哪一項？", "options": ["按下鍵盤上的[F5]鍵", "按下瀏覽器上的「重新整理」按鈕", "按下鍵盤上的[Ctrl]+[F5]鍵", "按下「上一頁」按鈕，再按下「下一頁」按鈕"], "answer": [2]}, {"id": 98, "text": "小明將台北市各著名小吃店的相關內容整理放在自己的網站上，他能否主張著作權，下列敘述哪一項正確？", "options": ["可以的，別人不能隨意使用，要遵循著作權法的規範", "必須被認定為具有創作性質的編輯著作方能主張著作權", "不能主張著作權，因為台北著名小吃眾人皆知，不算創作", "若取得店家同意則可主張著作權"], "answer": [1]}, {"id": 99, "text": "下列哪些是屬於違法的行為？", "options": ["學生為了求學便利，可任意的複製軟體使用", "為了上課影印課本", "購買了版權軟體時，為了保存可以自己複製一份", "使用無授權的軟體工作，並在完成工作後將無授權的軟體刪除"], "answer": [0, 1, 3]}, {"id": 100, "text": "流傳廣泛的KAVO、TAVO等病毒主要以下列哪一項方式傳遞？", "options": ["電子郵件", "安裝檔案", "外接儲存裝置", "即時通訊軟體"], "answer": [2]}, {"id": 101, "text": "使用Gmail或Hotmail收發電子郵件，屬於下列哪一項類型雲端服務？", "options": ["SaaS（Software as a Service）", "PaaS（Platform as a Service）", "IaaS（Infrastructure as a Service）", "StaaS（Storage as a Service）"], "answer": [0]}, {"id": 102, "text": "智慧型手機可以讓我們講電話及連上網際網路，在使用時如要降低手機電磁波可能產生的生物效應，下列敘述哪些正確？", "options": ["不要讓耳朵或頭部太靠近手機", "選擇使用電磁波能量比吸收率（Specific Absorption Rate, SAR）的值比較低的手機", "調低手機的音量", "選擇使用體積比較小的手機"], "answer": [0, 1]}, {"id": 103, "text": "智慧型手機下載安裝應用程式有下列哪些方式？", "options": ["透過軟體市集（Market）由線上下載安裝", "透過手機廠商提供的同步管理軟體（iTunes、HTC Sync、Samsung Kies）及USB線由電腦安裝至手機", "手機安裝AppsInstaller即可安裝記憶卡內部的安裝檔案", "透過QuickMark程式開啟相機鏡頭掃描二維條碼下載安裝程式"], "answer": [0, 1, 2, 3]}, {"id": 104, "text": "網際網路所使用的IP位址有特定的格式規定，下列哪些表示方式不符合IPv4中IP位址的格式規定？", "options": ["192.192.51.2", "169.30.05.36", "192.68.01.25", "203.35.256.7"], "answer": [1, 2, 3]}, {"id": 105, "text": "下列哪一項不是網路社群的主要目的？", "options": ["預期互惠", "增加認同", "偷窺隱私", "建立自我形象"], "answer": [2]}, {"id": 106, "text": "小華破解了他人的帳號密碼並侵入其電腦中。相關法律問題，下列敘述哪些正確？", "options": ["小華觸犯了刑法第358條", "小華將被處以三年以下有期徒刑", "小華所犯之罪為非告訴乃論", "小華在入侵後又在電腦內植入電腦病毒，則觸犯了刑法第361條"], "answer": [0, 1]}, {"id": 107, "text": "Google提供的Google App Engine（GAE）屬於下列哪一項雲端服務？", "options": ["SaaS（Software as a Service）", "IaaS（Infrastructure as a Service）", "CaaS（Content as a Service）", "PaaS（Platform as a Service）"], "answer": [3]}, {"id": 108, "text": "下列哪一項資料不在國內個人資料保護法所規範的項目中？", "options": ["網路暱稱", "護照號碼", "婚姻狀況", "職業"], "answer": [0]}, {"id": 109, "text": "電腦高手阿強買回一套大富翁遊戲軟體，因為覺得非常好玩，於是從事了下列選項中的行為，下列哪些為合法的行為？", "options": ["重製一份作為備份之用", "將備份的大富翁光碟借給同學玩", "重製多片光碟，以低價賣給同學", "為配合家中奇特的電腦環境，阿強修改作業系統設定，讓大富翁能執行順暢"], "answer": [0, 3]}, {"id": 110, "text": "下列哪一項標準協定讓電子郵件，可以傳輸圖像及聲音等非文字的訊息？", "options": ["POP3（Post Office Protocol 3）", "IMAP（Internet Message Access Protocol）", "MIME（Multipurpose Internet Mail Extension）", "SMTP（Simple Mail Transfer Protocol）"], "answer": [2]}, {"id": 111, "text": "全球的網際網路IP位址分配以及網域名稱（Domain Name）的管理工作，目前由下列哪一項機構負責？", "options": ["IEEE", "ISO", "NSF", "ICANN"], "answer": [3]}, {"id": 112, "text": "關於自然人憑證，下列敘述哪一項錯誤？", "options": ["包含了數位簽章與公開金鑰", "私密金鑰存在IC卡中", "由內政部憑證管理中心所簽發", "自然人憑證並無有效期限的限制"], "answer": [3]}, {"id": 113, "text": "在Google日曆的使用經驗裡，在一大堆工作約會中，如何快速判斷哪些活動是「重要的」、「不重要的」，可應用下列哪一項功能？", "options": ["活動顏色", "提醒", "標籤", "說明"], "answer": [0]}, {"id": 114, "text": "把圖片檔案拖曳到「Google圖片」時，會啟動下列哪一項動作？", "options": ["僅上傳圖片", "僅顯示圖片", "僅下載圖片", "搜尋網路上和該圖片類似或相同的其它圖片"], "answer": [3]}, {"id": 115, "text": "下列哪一個瀏覽器最早出現？", "options": ["Microsoft IE", "Google Chrome", "Mozilla Firefox", "Netscape Browser"], "answer": [3]}, {"id": 116, "text": "下列哪些為雲端安全聯盟（Cloud Security Alliance, CSA）所指出雲端運算可能遭遇的安全威脅？", "options": ["使用者隱私無法保障", "濫用或利用雲端運算進行非法行為", "不安全的使用者介面與應用程式介面（APIs）", "共享環境所造成的議題"], "answer": [1, 2, 3]}, {"id": 117, "text": "Google的MapReduce雲端運算所採用的儲存檔案系統為下列哪一項？", "options": ["GFS", "HDFS", "SQL", "SQLITE"], "answer": [0]}, {"id": 118, "text": "網路社群對人類溝通結構造成很大的衝擊，主要的影響為下列哪些？", "options": ["使人們的互動接觸面越來越廣", "人與人之間的交情越來越粗淺", "人們花費越來越多的時間整理來自網路的垃圾資訊", "知識性的資產本身貶值，而提供知識的「過程」和「服務」的價值大幅提升"], "answer": [0, 1, 2, 3]}, {"id": 119, "text": "在網路的線上交易環境中，目前常被應用的安全機制為下列哪一項？", "options": ["WAP（Wireless Application Protocol）", "WTLS（Wireless Transport Layer Security）", "WTP（Wireless Transaction Protocol）", "SET（Secure Electronic Transaction）"], "answer": [3]}, {"id": 120, "text": "下列哪一項Google雲端服務整合了與Microsoft Office功能性質相同的服務？", "options": ["Google Drive", "Google Office", "Google Analytics", "Google Calendar"], "answer": [0]}, {"id": 121, "text": "著名的社群網站Facebook屬於下列哪一項雲端服務的部署模式？", "options": ["公有雲（Public Cloud）", "私有雲（Private Cloud）", "混合雲（Hybrid Cloud）", "社群雲（Community Cloud）"], "answer": [0]}, {"id": 122, "text": "目前Microsoft Windows XP上能執行的IE，其支援的版本最高為下列哪一項？", "options": ["IE 6.0", "IE 7.0", "IE 8.0", "IE 9.0"], "answer": [2]}, {"id": 123, "text": "下列哪一項服務平台同時提供了社群服務、雲端檔案儲存、日曆、影音分享、電子郵件及部落格等整合服務？", "options": ["Facebook", "Google", "Microsoft", "Yahoo!"], "answer": [1]}, {"id": 124, "text": "在密碼學中，替代（Substitution）是基本的加密技術，若明碼形式之本文為「MADAM」，下列哪一項不是替代加密後的密文？", "options": ["NBEBN", "AMADM", "NZWZN", "1301040113"], "answer": [1]}, {"id": 125, "text": "下列哪一項不是雲端運算的基礎技術？", "options": ["網格運算（Grid Computing）", "計費運算（Utility Computing）", "集中運算（Centralized Computing）", "分散運算（Distriubuted Computing）"], "answer": [2]}, {"id": 126, "text": "假如在網路上發現被人公然貼文誹謗，最好先採取下列哪一項處理措施？", "options": ["直接到法院控告貼文者", "先進行了解並保留有效的證據", "對網站的負責人提出告訴", "請貼文誹謗的人道歉"], "answer": [1]}, {"id": 127, "text": "關於Google行動版所提供的「Google定位」雲端服務，下列敘述哪些正確？", "options": ["可在地圖上查看好友位置，找出誰在附近，以及適合相約見面的地點", "可選擇您要分享位置的對象，讓親朋好友與您保持密切聯繫", "可提供即時路況讓您輕鬆找出最快到達目的地的路線", "使用手機上的瀏覽器造訪「m.google.com/longtitude」網址，即可開始使用Google定位"], "answer": [0, 1]}, {"id": 128, "text": "下列哪一項是Facebook上傳相片後的特有功能？", "options": ["姓名標籤", "去除紅眼", "馬賽克", "筆刷塗鴉"], "answer": [0]}, {"id": 129, "text": "經由Gmail過濾後，分類到「垃圾郵件」中的郵件，預設會在幾天後自動刪除？", "options": ["30", "10", "20", "40"], "answer": [0]}, {"id": 130, "text": "下列哪些方式可減少資料洩漏？", "options": ["將文件進行加密", "限制各類型I/O裝置的存取", "針對不同類型儲存媒介的性質進行銷毀", "控管網路並紀錄"], "answer": [0, 1, 2, 3]}, {"id": 131, "text": "下列哪一項不是軟體即服務（Software as a Service, SaaS）的優點？", "options": ["不再有軟體版本的困擾", "使用者可依需求購買軟體的功能而非全部買單", "不需要部署即可使用", "可利用USB安裝，不再需要光碟"], "answer": [3]}, {"id": 132, "text": "下列哪一項虛擬化的平台屬於開放原始碼的軟體？", "options": ["VMWare ESXi", "Microsoft Hyper-V", "Xen Hypervisor", "Virtual PC"], "answer": [2]}, {"id": 133, "text": "關於Microsoft IE中「我的最愛」的主要功能，為下列哪一項？", "options": ["搜尋網路上的資料", "快速移到常去的網站", "執行網頁應用程式", "執行伺服器應用程式"], "answer": [1]}, {"id": 134, "text": "下列哪一項瀏覽器能直接將網頁存在一個完整的mht檔案而不用安裝附加元件？", "options": ["Microsoft IE 9以上版本", "Mozilla Firefox", "Google Chrome", "所有瀏覽器都可以"], "answer": [0]}, {"id": 135, "text": "Windows Azure為Microsoft開發的第一個雲端作業系統，其基於下列哪一項軟體開發而成？", "options": ["Windows Server 2005", "Windows Server 2008", "Windows Server 2010", "Windows Server 2012"], "answer": [1]}, {"id": 136, "text": "關於SSL（Secure Socket Layer），下列敘述哪一項錯誤？", "options": ["SSL是一種資料保密協定", "網址如果是https://開頭，表示受到SSL保護", "可以提供可靠的客戶端身分辨識功能", "可以防止資料在傳輸過程中被第三者竊取而了解內容"], "answer": [2]}, {"id": 137, "text": "關於雲端安全技術的處理流程，下列敘述哪一項錯誤？", "options": ["透過網路進行大量且即時的樣本收集，再將樣本資料經由網路送到後端資料中心", "將這些資料進行關聯性分析（如：IP是否有人註冊、是否有發送垃圾郵件記錄等）", "將這些資料進行各種的分析掃描（如：是否包含病毒或屬於惡意程式）", "將分析結果傳回作為未來的判斷依據"], "answer": [3]}, {"id": 138, "text": "下列哪一項比較適合導入雲端運算服務？", "options": ["資料庫", "交易型業務", "促進協作的應用", "ERP"], "answer": [2]}, {"id": 139, "text": "下列哪些行為已經侵犯了個人的網路隱私權？", "options": ["在房客臥室安裝攝影機並且連上網路監看", "在朋友家裡一起觀賞電腦上儲存的出國遊覽的影片", "偷偷使用同學的電子郵件帳號密碼查看其私人郵件內容", "在朋友的委託下使用其自然人憑證代為操作網路報稅"], "answer": [0, 2]}, {"id": 140, "text": "網際網路發展過程中陸續出現了CSNET、ARPANET、NSFNET、WWW 等4種網路或服務，假如將其出現的先後順序由先到後排列，下列哪一項組合順序正確？", "options": ["CSNET→ARPANET→NSFNET→WWW", "ARPANET→CSNET→NSFNET→WWW", "WWW→ARPANET→NSFNET→CSNET", "CSNET→ARPANET→NSFNET→WWW"], "answer": [1]}, {"id": 141, "text": "BT（BitTorrent）是目前著名的一種P2P（Peer-to-Peer）檔案傳輸模式，下列哪一項功能是BT的主要特性？", "options": ["快速尋找檔案", "保證檔案的頻寬", "加強檔案傳輸的安全", "加快分享檔案傳輸的速度"], "answer": [3]}, {"id": 142, "text": "透過瀏覽器連線到Gmail收發電子郵件，使用下列哪一項通訊協定進行連線？", "options": ["POP3（Post Office Protocol 3）", "IMAP（Internet Message Access Protocol）", "HTTPS（Hypertext Transfer Protocol Secure）", "SMTP（Simple Mail Transfer Protocol）"], "answer": [2]}, {"id": 143, "text": "在Google雲端硬碟服務中，預設可建立以下哪些類型的檔案？", "options": ["Spreadsheet", "Form", "Drawing", "Calendar"], "answer": [0, 1, 2]}, {"id": 144, "text": "關於自由軟體是否受著作權法的保護，下列敘述哪一項正確？", "options": ["自由軟體完全公開程式碼，已經沒有保護的必要", "仍受著作權法的保護以及自由軟體契約的約束", "不論在什麼狀況下都不得修改後從事營利的用途", "可自由下載使用，但不能再複製儲存另外一份"], "answer": [1]}, {"id": 145, "text": "在一般的社交網路中，大多數的用戶扮演的角色為下列哪一項？", "options": ["閱讀者", "創作者", "分享者", "管理者"], "answer": [0]}, {"id": 146, "text": "下列哪些可降低雲端的安全威脅？", "options": ["使用Two-factor認證，或是動態共用密鑰來降低認證威脅", "使用VPN或安全加密連線方式（SSL/TLS或SSH），可先使用SSLv3或TLSv1，之後才是IPSEC", "微軟的遠程桌面工具使用高強度加密方式，並要求伺服器認證；使用VNC時，在SSH或SSL/TLS tunel上使用", "SSH工具使用RSA密鑰進行認證"], "answer": [0, 2, 3]}, {"id": 147, "text": "著名的全球資訊網（World Wide Web, WWW）所採用的主要協定為下列哪一項？", "options": ["FTP（File Transfer Protocol）", "HTTP（Hypertext Transfer Protocol）", "SMTP（Simple Mail Transfer Protocol）", "RTP（Real-time Transport Protocol）"], "answer": [1]}, {"id": 148, "text": "在Windows環境中，下列哪一項瀏覽器不需要下載安裝？", "options": ["Microsoft IE", "Google Chrome", "Mozilla Firefox", "Apple Safari"], "answer": [0]}, {"id": 149, "text": "下列哪一項是屬於尊重智慧財產權的行為？", "options": ["複製多份時，應保密且勿於公開場合中進行", "購買合法版權的軟體", "同一辦公室內之同仁可自行複製多份軟體，以方便內部使用，但不可攜出", "使用複製軟體的客戶需付版權費給購買原版軟體者"], "answer": [1]}, {"id": 150, "text": "在Microsoft IE 9網址列輸入網址，若該網址不存在，會發生下列哪一項情況？", "options": ["出現錯誤訊息", "進入網址文字類似的網站", "自動幫你更正後進入正確的網站", "進入預設的搜尋引擎搜索，並且可選擇搜尋"], "answer": [3]}, {"id": 151, "text": "一般的行動裝置連接網際網路所使用的網路介面跟透過桌上型電腦使用，最主要的差異為下列哪一項？", "options": ["行動裝置的網路介面所提供的速率，高於桌上型電腦的網路介面所提供的速率", "行動裝置的網路介面所提供的通訊品質，優於桌上型電腦的網路介面所提供的通訊品質", "行動裝置通常使用無線的網路介面，桌上型電腦通常使用有線的網路介面", "行動裝置網路介面的通訊費用，遠低於桌上型電腦網路介面的通訊費用"], "answer": [2]}, {"id": 152, "text": "在Google文件（Google Document）雲端服務中的「檔案/下載格式」，支援下列哪些檔案下載格式？", "options": [".docx", ".odt", ".tiff", ".xml"], "answer": [0, 1]}, {"id": 153, "text": "Gmail可依據下列哪些欄位，建立電子郵件篩選器的條件？", "options": ["寄件者", "主旨", "有附件", "日期"], "answer": [0, 1, 2]}, {"id": 154, "text": "下列哪些軟體屬於點對點（Peer-to-Peer, P2P）的檔案分享應用程式？", "options": ["WinRAR", "eMule", "XAMPP", "BitTorrent"], "answer": [1, 3]}, {"id": 155, "text": "下列哪一項新興技術也支援網頁內容的動態顯示（如Flash）？", "options": ["XML+C#", "UML+Java", "HTML5+CSS3", "CGI"], "answer": [2]}, {"id": 156, "text": "關於加密法，下列敘述哪些錯誤？", "options": ["數位簽章使用對稱式加密演算法來運作", "一般使用對稱式加密演算法來傳遞非對稱式加密演算法的金鑰", "一般來說對稱式加密演算法較非對稱式加密演算法之加密速度快", "對稱式加密演算法中加密者與解密者是使用不一樣的金鑰"], "answer": [0, 1, 3]}, {"id": 157, "text": "下列哪些檔案傳輸軟體使用P2P（Peer-to-Peer）的傳輸技術？", "options": ["Filezilla", "BitTorrent", "eMule", "Dropbox"], "answer": [1, 2]}, {"id": 158, "text": "要通知朋友參加一項活動，並將該活動登錄到Google日曆，可經由下列哪些流程來完成？", "options": ["開啟Google日曆的「編輯活動」介面，輸入「新增邀請對象」的電子郵件地址", "在Gmail的「撰寫」新郵件介面，輸入收件者的電子郵件地址後，點選「插入：邀請」", "在Google的「建立新日曆」介面，輸入「新增邀請對象」的電子郵件地址", "在Gmail的「撰寫」新郵件介面，輸入收件者的電子郵件地址後，點選「附加檔案」"], "answer": [0, 1]}, {"id": 159, "text": "小谷的Gmail郵件地址為valleylee@gmail.com，可採用的合法郵件地址別名有下列哪些？", "options": ["valleylee+pub@gmail.com", "valley.lee@gmail.com", "valley+lee@gmail.com", "valleylee.pub@gmail.com"], "answer": [0, 1]}, {"id": 160, "text": "下列哪一項瀏覽器使用Gecko架構作為瀏覽器的核心元件？", "options": ["Microsoft IE", "Apple Safari", "Google Chrome", "Mozilla Firefox"], "answer": [3]}, {"id": 161, "text": "Google手機專用服務，支援下列哪些類型的智慧型手機？", "options": ["Android", "BlackBerry", "iPhone", "Nokia S60"], "answer": [0, 1, 2, 3]}, {"id": 162, "text": "網域名稱（Domain Name）或稱「域名」，比IP位址易懂易記，下列哪一項屬性型的網域名稱是具「第一類電信事業特許執照或網路建(架)設許可證或第二類電信事業許可執照」者才能申請的域名？", "options": ["edu.tw", "game.tw", "net.tw", "org.tw"], "answer": [2]}, {"id": 163, "text": "想在網頁瀏覽器正確顯示不同國家的文字，最好選擇下列哪一項編碼？", "options": ["繁體中文（Big5）", "自動選取", "使用者定義", "Unicode（UTF-8）"], "answer": [3]}, {"id": 164, "text": "下列哪一個廠商因為提供平台即服務（Platform as a Service, PaaS）成為該領域的霸主？", "options": ["Oracle", "Microsoft", "VMware", "Salesforce.com"], "answer": [3]}, {"id": 165, "text": "防火牆（Firewall）不具有下列哪一項功能？", "options": ["阻擋由內部向外部網路的連線", "阻擋由外部向內部網路的連線", "封鎖某一個連接埠", "網路頻寬管理"], "answer": [3]}, {"id": 166, "text": "下列那一項行為是明顯違反法律的？", "options": ["在網站的個人相片簿上放自己的私密裸照", "在KTV包廂用手機拍下不雅裸照並上傳到臉書分享", "把網頁上的圖片下載儲存到自己的電腦硬碟上", "跟好朋友透過電子郵件閒聊知名女星的私生活"], "answer": [1]}, {"id": 167, "text": "下列哪些線上即時通訊軟體或服務有提供視訊通話功能？", "options": ["LINE", "Skype", "WhatsApp", "Facebook"], "answer": [1, 3]}, {"id": 168, "text": "虛擬化分為兩大類，最方便架設的類別為下列哪一項？", "options": ["原生架構（Bare Metal）", "寄居架構（Hosted）", "混合架構", "共生架構"], "answer": [1]}, {"id": 169, "text": "雲端運算的技術主要包含下列哪些層面？", "options": ["硬體層", "雲端布建和管理", "虛擬化環境", "軟體層"], "answer": [0, 1, 2, 3]}, {"id": 170, "text": "網際網路透過TCP/IP共通協定連接很多實體網路，這些網路在互通時可能需要進行協定的轉換、訊號的轉換、通訊速率的調整及管理工作協議，傳統上這些功能屬於下列哪一項裝置？", "options": ["頻寬分享器", "閘道器（Gateway）", "基地台", "集線器（Hub）"], "answer": [1]}, {"id": 171, "text": "下列哪一項不是美國國家標準與技術研究院（NIST）所定義雲端運算的五項基本特性？", "options": ["隨選的自助服務（On-demand Self-service）", "安全的網路存取（Secure Network Access）", "資源池（Resource Pooling）", "迅速重新部署的靈活度（Rapid Elasticity）"], "answer": [1]}, {"id": 172, "text": "關於MP3的使用，下列敘述哪一項是合法的行為？", "options": ["將自己購買的CD轉換成MP3放在自己網站上供人下載", "將自己購買的CD轉換成MP3放在自己的電腦裡聆聽", "收到朋友寄來的MP3歌曲，再轉寄給別人", "將MP3集結成光碟販售"], "answer": [1]}, {"id": 173, "text": "ABC公司的電子郵件網域名稱是「abc.com.tw」，下列哪一項郵件搜尋技巧可用來搜尋是否有來自於ABC公司的信件被自動分類到「垃圾郵件」？", "options": ["in:spam from:abc.com.tw", "in:trash from:abc.com.tw", "in:garbage from:abc.com.tw", "in:rubbish from:abc.com.tw"], "answer": [0]}, {"id": 174, "text": "關於數位簽章，下列敘述哪些正確？", "options": ["數位簽章就是把自己的簽名或印章掃描成圖檔，附在電子文件上", "經過數位簽章的文件是容易被驗證的", "數位簽章具有不可否認性", "數位簽章就是利用筆式輸入系統在電子文件上簽名"], "answer": [1, 2]}, {"id": 175, "text": "常見的網路攻擊型態主要有下列哪些？", "options": ["修改IP封包，以假造的IP位址來扮演其他使用者", "利用猜密碼程式破解帳號密碼", "從網路上竊取IP封包，讀取通訊內容", "切斷伺服器的網路連線"], "answer": [0, 1, 2]}, {"id": 176, "text": "下列哪些為使用防火牆的缺點？", "options": ["可能造成網路交通的瓶頸", "無法針對服務類型（如WWW或FTP）進行過濾", "無法防範電腦蠕蟲或木馬程式的快速蔓延", "無法排除來自內部的攻擊"], "answer": [0, 3]}, {"id": 177, "text": "將一份Google文件設定為共用時，提供下列哪些瀏覽權限，可讓您控管其他人存取您的檔案、資料夾及Google文件的方式？", "options": ["私人", "公開在網路上", "擁有連結的使用者", "群組"], "answer": [0, 1, 2]}, {"id": 178, "text": "為保護使用IE上網時所使用的個人資料，可採用下列哪一項方法以降低隱私外洩的風險？", "options": ["每次瀏覽一個網站之後，立即將電腦重新開機", "安裝防毒軟體", "在瀏覽網頁之後，立即清除瀏覽紀錄", "定期重新安裝瀏覽器"], "answer": [2]}, {"id": 179, "text": "關於點對點（Peer-to-Peer, P2P）檔案分享與網路架構，下列敘述哪些正確？", "options": ["參與P2P檔案分享的用戶端需要安裝用戶端（Client）的軟體", "分享的檔案經由一個中央伺服器轉送到需要檔案的用戶端", "常見的P2P檔案分享軟體都直接使用Telnet程式為用戶的使用介面", "P2P檔案分享是透過網際網路來傳送與分享檔案資源"], "answer": [0, 3]}, {"id": 180, "text": "SLA（Service Level Agreement）是意旨下列哪一項協定？", "options": ["軟體層級協定", "服務連結協定", "軟體連結協定", "服務層級協定"], "answer": [3]}, {"id": 181, "text": "關於單一伺服器，目前常見企業化虛擬化效能提昇方案為下列哪一項？", "options": ["使用多插槽的中央處理器（Central Processing Unit, CPU）", "使用高速記憶體", "使用固態硬碟（Solid State Disk, SSD）取代傳統轉盤硬碟", "使用多片網路卡"], "answer": [2]}, {"id": 182, "text": "下列哪一項符號為使用Twitter推文時，在一個單詞、片語或話題前加上此符號，如果當這個單詞、片語或話題被提及的頻率遠遠高於其他時，就會成為一個熱詞而進入趨勢列表？", "options": ["%", "&", "*", "#"], "answer": [3]}, {"id": 183, "text": "關於網際網路（Internet），下列敘述哪些正確？", "options": ["是一個廣域的網路", "是一個區域性的網路", "約在西元1920年開始發展", "ARPANET可說是Internet的始祖"], "answer": [0, 3]}, {"id": 184, "text": "使用Google表單設計一份產品滿意度調查時，一共有十項問題，每項問題受訪者都有很滿意、滿意、尚可、不滿意、很不滿意等五個選項可擇一選取，其最適合的回答方式為下列哪一項？", "options": ["表格", "核取方塊", "單行文字", "可選式清單"], "answer": [0]}, {"id": 185, "text": "關於網路著作的保護，下列敘述哪一項正確？", "options": ["發表文章在報章雜誌上，因屬公開，已喪失著作權保護", "著作在發表到網路上時，即受到著作權保護", "若非營利性質，可隨意使用網路上的著作", "轉載文章可隨意修改內容以符合實際需要"], "answer": [1]}, {"id": 186, "text": "多數網路社群服務提供使用者間彼此互動的機制，包含下列哪些功能？", "options": ["近況更新", "留言分享", "相片分享", "線上聊天"], "answer": [0, 1, 2, 3]}, {"id": 187, "text": "視訊直播是近來興起的社交應用，其主流應用為下列哪些？", "options": ["線上即時教學課程", "歌唱舞蹈表演", "轉播各類精彩賽事", "分享遊戲攻略"], "answer": [0, 2]}, {"id": 188, "text": "CloudBurst為下列哪一家企業提出的雲端服務？", "options": ["DELL", "HP", "IBM", "SUM"], "answer": [2]}, {"id": 189, "text": "強調互動的Web2.0社交網路最主要的目標為下列哪一項？", "options": ["增加3C產品的販售量", "培養相關人才", "增加創作與分享的人數", "降低網路使用門檻"], "answer": [2]}, {"id": 190, "text": "下列哪一項不是雲端運算的種類之一？", "options": ["公有雲，如Amazon EC2", "私有雲，如公司內部架設的雲端", "混合雲，將公有雲和私有雲混合的雲端", "個人雲，個人電腦中的雲端運算"], "answer": [3]}, {"id": 191, "text": "瀏覽社群網站或使用即時通訊軟體過程中，下列哪一項使用方式可能造成電腦中毒？", "options": ["點擊連結", "分享相片", "打卡", "更新個人資訊"], "answer": [0]}, {"id": 192, "text": "下列哪一項瀏覽器的網址列等同於搜尋列？", "options": ["Microsoft IE所有版本", "Google Chrome", "Mozilla Firefox", "Apple Safari"], "answer": [1]}, {"id": 193, "text": "下列哪些操作方式是正確的防毒概念？", "options": ["遠離來路不明的軟體、檔案、磁片及光碟", "安裝正版的防毒軟體並定期更新程式及病毒碼", "調高瀏覽器的安全性等級", "開啟Email附件或至Internet下載檔案時，要先用防毒軟體檢查過，才可放入硬碟內"], "answer": [0, 1, 2, 3]}, {"id": 194, "text": "使用SSL（Secure Sockets Layer）的方式，與網站進行安全性連線時，使用下列哪一項資訊進行網站身分識別？", "options": ["電腦名稱", "IP位址", "使用者帳號", "數位憑證（Digital Certificate）"], "answer": [3]}, {"id": 195, "text": "關於網路社群服務使用，下列敘述哪一項正確？", "options": ["社群服務皆可設定朋友的瀏覽權限，所以可放心在已經設定權限的網站放上私密的資料與相片", "規劃安排一趟國內旅遊，可到各縣市政府觀光局網站、部落格瞭解各種旅遊資訊及配套方案", "很多網站都是使用暱稱不是本人的真實姓名，所以可在上面為所欲為或謾罵", "學校附近的便當店漲價或用餐不愉快，可在留言板上罵對方是奸商或黑店"], "answer": [1]}, {"id": 196, "text": "將網頁資料暫時放在使用者的電腦上，通常是使用下列哪一項技術？", "options": ["Cookies", "Visual Basic", "C++", "Media Player"], "answer": [0]}, {"id": 197, "text": "下列哪一項為雲端軟體即服務（Software as a Service, SaaS）？", "options": ["VMware vSphere 4.0", "IBM Blue Cloud", "Facebook", "Amazon S3"], "answer": [2]}, {"id": 198, "text": "關於雲端安全聯盟（Cloud Security Alliance, CSA）所發表的安全指導原則中，屬於維運（Operation）方面的範圍為下列哪些？", "options": ["事件處理、通知與回復（Incident Response,Notification, and Remediation）", "法規遵守與稽核（Compliance and Audit）", "加密與金鑰管理（Encryption and Key Management）", "身分與存取管理（Identity and Access Management）"], "answer": [0, 2, 3]}, {"id": 199, "text": "關於Diffie-Hellman金鑰交換法，下列敘述哪一項錯誤？", "options": ["雙方先以非對稱式加密法來交換彼此的公鑰", "再以對方的公鑰與自己的私鑰，運算求得一把共同的秘鑰", "利用第三把秘鑰以非對稱式加密法，來進行加密或認證的動作", "為了提高加密安全性，秘鑰每隔一段時間便會重新建立，稱為階段金鑰或工作金鑰（Session Key）"], "answer": [2]}]</script>
 <script>
-(()=>{'use strict';
-const WORDS=JSON.parse(document.getElementById('vocab-json').textContent).map((row,id)=>({id,unit:row[0],en:row[1],pos:row[2],zh:row[3],senses:row[3].split(/[；;]/).map(s=>s.trim()).filter(Boolean)}));
-const $=id=>document.getElementById(id);
-const POSES={n:'名詞',v:'動詞',adj:'形容詞',adv:'副詞',conj:'連接詞',prep:'介系詞',abbr:'縮寫',pp:'片語',vp:'動詞片語',pron:'代名詞',num:'數詞',art:'冠詞',interj:'感嘆詞'};
-const names=['A','B','C','D'];
-let session=[],index=0,correct=0,records=[],answered=false,activePool=WORDS;
-const rand=n=>Math.floor(Math.random()*n);
-function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){['setup','quiz','results'].forEach(k=>$(k).classList.toggle('hide',k!==id));window.scrollTo({top:0,behavior:'smooth'})}
-function chosenUnits(){return [...document.querySelectorAll('#unitGrid input:checked')].map(e=>Number(e.value))}
-function poolChanged(){const units=chosenUnits();const c=WORDS.filter(x=>units.includes(x.unit)).length;$('poolHint').textContent=`目前選擇：${c} 筆詞條。中文有「；」時，隨機取一個意思。`;$('startBtn').disabled=!c}
-function clean(s){return s.replace(/\s+/g,'').replace(/[，、。．！!]/g,'').trim()}
-function sharesSense(a,b){const aSet=new Set(a.senses.map(clean));return b.senses.some(s=>aSet.has(clean(s)))}
-function pickOne(senses){return senses[rand(senses.length)]}
-function createQuestion(entry,direction,pool){
-  const enToZh=direction==='en';
-  const chosenSense=pickOne(entry.senses);
-  const distractors=shuffled(pool.filter(e=> e.id!==entry.id && e.pos===entry.pos && e.en!==entry.en && !sharesSense(entry,e)));
-  // When a rare part of speech has fewer than three alternatives in the selected units,
-  // extend the choice pool using other parts of speech without duplicating the correct word.
-  const fallback=shuffled(WORDS.filter(e=>e.id!==entry.id && e.en!==entry.en && !sharesSense(entry,e) && !distractors.some(d=>d.id===e.id)));
-  const candidates=[...distractors,...fallback];
-  let chosen=[];
-  const texts=new Set([enToZh?clean(chosenSense):entry.en.toLowerCase()]);
-  for(const d of candidates){
-    let options=[];
-    if(enToZh)options=shuffled(d.senses).filter(s=>!texts.has(clean(s)));
-    else if(!texts.has(d.en.toLowerCase()) && !d.senses.some(s=>clean(s)===clean(chosenSense)))options=[d.en];
-    if(!options.length)continue;
-    const text=options[0];
-    texts.add(enToZh?clean(text):text.toLowerCase());chosen.push({entry:d,text});
-    if(chosen.length===3)break;
+'use strict';
+const bank = JSON.parse(document.querySelector('#bank').textContent);
+const app = document.querySelector('#app');
+const home = document.querySelector('#home');
+const types = { all: '全部', single: '單選', multi: '複選' };
+const titles = { all: '全部練習', single: '單選測驗', multi: '複選測驗' };
+const modes = { instant: '逐題對答案', batch: '全部做完再對答案' };
+const groups = {
+  all: bank,
+  single: bank.filter(q => q.answer.length === 1),
+  multi: bank.filter(q => q.answer.length > 1)
+};
+const storageKey = 'icdl-199-quiz-v1';
+let sessions = {};
+try { sessions = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+let active;
+let order;
+let scope;
+let mode;
+let bankFilter = 'all';
+let resultsFilter = 'all';
+
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(sessions)); } catch {}
+}
+
+function correct(q, selected = []) {
+  return selected.length === q.answer.length && q.answer.every(index => selected.includes(index));
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+
+function heading(title, subtitle = '') {
+  return '<div class="intro"><h1 tabindex="-1">' + title + '</h1>' +
+    (subtitle ? '<p class="muted">' + subtitle + '</p>' : '') + '</div>';
+}
+
+function focusHeading() {
+  window.scrollTo(0, 0);
+  app.querySelector('h1').focus({preventScroll: true});
+}
+
+function showHome(focus = true) {
+  home.hidden = true;
+  app.innerHTML = heading('ICDL 練習與測驗', '共 199 題 · 單選 157 題 · 複選 42 題') +
+    '<div class="stack">' + Object.entries(titles).map(([type, title]) =>
+      '<section class="panel mode"><div><h2>' + title + '</h2><p class="muted">' + groups[type].length +
+      ' 題</p></div><div class="actions">' + Object.entries(modes).map(([timing, label]) =>
+        '<button type="button" data-start="' + type + '/' + timing + '">' + label + '</button>'
+      ).join('') + '</div></section>'
+    ).join('') + '<section class="panel mode"><div><h2>複習題庫</h2><p class="muted">查看原題、選項及正確答案</p></div>' +
+    '<button class="primary" type="button" id="open-bank">開啟題庫</button></section></div>';
+  app.querySelectorAll('[data-start]').forEach(button => {
+    button.addEventListener('click', () => start(button.dataset.start));
+  });
+  app.querySelector('#open-bank').addEventListener('click', showBank);
+  if (focus) focusHeading();
+}
+
+function start(key, restart = false) {
+  [scope, mode] = key.split('/');
+  order = groups[scope];
+  if (restart || !sessions[key]) {
+    sessions[key] = { index: 0, answers: {}, graded: {}, finished: false };
+    save();
   }
-  if(chosen.length<3)throw new Error('題目選項不足：'+entry.en);
-  const right={entry,text:enToZh?chosenSense:entry.en};
-  const optionEntries=shuffled([right,...chosen]);
-  return {entry,direction,chosenSense,optionEntries,answerIndex:optionEntries.indexOf(right)};
+  active = sessions[key];
+  home.hidden = false;
+  resultsFilter = 'all';
+  if (active.finished) showResults();
+  else showQuestion();
+  focusHeading();
 }
-function begin(entries){
- if(!entries.length)return;
- const randomized=shuffled(entries);
- activePool=WORDS.filter(x=>chosenUnits().includes(x.unit));
- session=randomized.map((item,i)=>createQuestion(item,i%2===0?'en':'zh',activePool));
- index=0;correct=0;records=[];answered=false;show('quiz');renderQuestion();
+
+function optionMarkup(q, selected, revealed, interactive) {
+  return q.options.map((text, index) => {
+    const picked = selected.includes(index);
+    const state = revealed && q.answer.includes(index) ? ' correct'
+      : revealed && picked ? ' incorrect' : picked ? ' selected' : '';
+    const annotation = revealed && q.answer.includes(index) ? '（正確答案）' : revealed && picked ? '（你選的錯誤選項）' : '';
+    const content = '<span class="numeral">(' + (index + 1) + ')</span>' + escapeText(text) + annotation;
+    if (!interactive) return '<li class="option' + state + '"><span>' + content + '</span></li>';
+    return '<label class="option' + state + '"><input type="' +
+      (q.answer.length === 1 ? 'radio' : 'checkbox') + '" name="choice" value="' + index +
+      '"' + (picked ? ' checked' : '') + '><span>' + content + '</span></label>';
+  }).join('');
 }
-function beginNormal(){const pool=WORDS.filter(x=>chosenUnits().includes(x.unit));if(!pool.length)return;const val=$('questionCount').value;const n=val==='all'?pool.length:Math.min(Number(val),pool.length);begin(shuffled(pool).slice(0,n))}
-function updateStats(){const n=records.length;$('answeredNum').textContent=n;$('correctNum').textContent=correct;$('accuracyNum').textContent=n?Math.round(correct/n*100)+'%':'—'}
-function renderQuestion(){
- answered=false;const q=session[index],zh=q.direction==='zh',word=q.entry;
- $('qTag').textContent=`UNIT ${String(word.unit).padStart(2,'0')} · ${zh?'中翻英':'英翻中'}`;
- $('qProgress').textContent=`第 ${index+1} / ${session.length} 題`;
- $('pBarIn').style.width=`${index/session.length*100}%`;
- $('pBar').setAttribute('aria-valuenow',Math.round(index/session.length*100));
- $('qLead').textContent=zh?'請選出對應的英文單字或片語':'請選出正確的中文意思';
- $('qWord').textContent=zh?q.chosenSense:word.en;
- $('qPos').textContent=(POSES[word.pos]||'詞性')+' · '+word.pos;
- const holder=$('options');holder.replaceChildren();
- q.optionEntries.forEach((choice,k)=>{
-  const b=document.createElement('button');b.type='button';b.className='opt';
-  const key=document.createElement('span');key.className='optKey';key.textContent=names[k];
-  const txt=document.createElement('span');txt.className='optText';txt.textContent=zh?`${choice.entry.en} (${choice.entry.pos})`:choice.text;
-  b.append(key,txt);b.setAttribute('aria-label',names[k]+' '+txt.textContent);b.addEventListener('click',()=>choose(k));holder.append(b);
- });
- $('feedback').classList.add('hide');$('feedback').classList.remove('wrong');$('nextBtn').classList.add('hide');$('earlyBtn').classList.remove('hide');
- updateStats();
+
+function answerText(q) {
+  return q.answer.map(index => '(' + (index + 1) + ')').join('、');
 }
-function choose(choiceIndex){
- if(answered)return;
- answered=true;const q=session[index],isCorrect=choiceIndex===q.answerIndex;
- const answer=q.optionEntries[q.answerIndex];const chosen=q.optionEntries[choiceIndex];
- if(isCorrect)correct++;
- records.push({q,choiceIndex,isCorrect});
- Array.from($('options').children).forEach((b,i)=>{
-  b.disabled=true;if(i===q.answerIndex)b.classList.add('good');else if(i===choiceIndex)b.classList.add('bad');else b.classList.add('faded');
- });
- const zh=q.direction==='zh',answerText=zh?`${answer.entry.en} (${answer.entry.pos})`:answer.text;
- $('feedback').classList.remove('hide');$('feedback').classList.toggle('wrong',!isCorrect);
- $('feedbackTitle').textContent=isCorrect?'回答正確':'回答錯誤';
- $('feedbackBody').textContent=isCorrect?`正確答案：${answerText}`:`正確答案：${answerText}`;
- $('feedbackSource').textContent=`完整原始詞義：${q.entry.en} (${q.entry.pos})  ${q.entry.zh}`;
- $('nextBtn').textContent=index===session.length-1?'查看成績 →':'下一題 →';
- $('nextBtn').classList.remove('hide');$('earlyBtn').classList.add('hide');
- $('pBarIn').style.width=`${(index+1)/session.length*100}%`;
- $('pBar').setAttribute('aria-valuenow',Math.round((index+1)/session.length*100));
- updateStats();
+
+function answeredCount() {
+  return order.filter(q => mode === 'instant' ? active.graded[q.id] : active.answers[q.id]?.length).length;
 }
-function advance(){if(!answered)return;if(index<session.length-1){index++;renderQuestion()}else finish()}
-function appendInfo(parent,cls,value){const e=document.createElement('div');e.className=cls;e.textContent=value;parent.append(e)}
-function getWrong(){return records.filter(x=>!x.isCorrect)}
-function finish(){
- const n=records.length,wrong=getWrong();const pct=n?Math.round(correct/n*100):0;
- $('finalPct').textContent=pct+'%';$('finalTotal').textContent=n;$('finalCorrect').textContent=correct;$('finalWrong').textContent=wrong.length;
- $('resultNote').textContent=n===session.length?`本次完成 ${n} 題，英翻中與中翻英交錯出題。`:`提前結束，本次已作答 ${n} 題。`;
- $('resultsTitle').textContent=pct===100&&n?'全部答對！':'測驗完成';
- $('retryBtn').disabled=wrong.length===0;$('saveBtn').disabled=wrong.length===0;
- $('wrongHead').textContent=wrong.length?`錯題整理（${wrong.length} 題）`:'錯題整理';
- const list=$('wrongList');list.replaceChildren();
- if(!wrong.length){appendInfo(list,'gloss','本次沒有答錯的題目。')}
- wrong.forEach(r=>{
-  const d=document.createElement('div');d.className='wrongItem';
-  appendInfo(d,'word',`Unit ${r.q.entry.unit} · ${r.q.entry.en} (${r.q.entry.pos})`);
-  appendInfo(d,'gloss',`原始詞義：${r.q.entry.zh}`);
-  const picked=r.q.optionEntries[r.choiceIndex],right=r.q.optionEntries[r.q.answerIndex];
-  const zh=r.q.direction==='zh';
-  appendInfo(d,'answer',`題目：${zh?r.q.chosenSense:r.q.entry.en}　|　你的答案：${zh?picked.entry.en:picked.text}　|　正確：${zh?right.entry.en:right.text}`);
-  list.append(d);
- });
- show('results');
-}
-function wrongText(){
- const wrong=getWrong();if(!wrong.length)return '';
- const lines=['Unit 1–4 中英交錯測驗｜錯題整理',`本次答對 ${correct}/${records.length} 題`,`正確率：${Math.round(correct/records.length*100)}%`,''];
- wrong.forEach((r,i)=>{const word=r.q.entry;const mine=r.q.optionEntries[r.choiceIndex],right=r.q.optionEntries[r.q.answerIndex],z=r.q.direction==='zh';lines.push(`${i+1}. Unit ${word.unit} · ${z?'中翻英':'英翻中'}`,`題目：${z?r.q.chosenSense:word.en}`,`你的答案：${z?mine.entry.en:mine.text}`,`正確答案：${z?right.entry.en:right.text}`,`完整詞義：${word.en} (${word.pos}) ${word.zh}`,'')});
- return lines.join('\n');
-}
-function openExport(){
- $('exportText').value=wrongText(); $('copyStatus').textContent='';
- $('exportSheet').classList.remove('hide');
-}
-function closeExport(){$('exportSheet').classList.add('hide')}
-function downloadWrong(){
- const contents=wrongText();if(!contents)return;
- const url=URL.createObjectURL(new Blob(['\ufeff'+contents],{type:'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='Unit1-4_錯題紀錄.txt';
- document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
- $('copyStatus').textContent='如瀏覽器沒有開始下載，請改用「複製文字」。';
-}
-function saveWrong(){
- const contents=wrongText();if(!contents)return;
- // Safari iOS can offer "Save to Files" through the native sharing sheet where available.
- if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
-  const f=new File(['\ufeff'+contents],'Unit1-4_錯題紀錄.txt',{type:'text/plain'});
-  if(navigator.canShare({files:[f]})){
-   navigator.share({files:[f],title:'Unit 1–4 錯題紀錄'}).catch(err=>{if(!err||err.name!=='AbortError')openExport()});
-   return;
+
+function showQuestion(moveFocus = false, openGrid = false, feedbackFocus = false) {
+  const q = order[active.index];
+  const selected = active.answers[q.id] || [];
+  const revealed = mode === 'instant' && !!active.graded[q.id];
+  const completed = answeredCount();
+  const allDone = completed === order.length;
+  const type = q.answer.length === 1 ? 'single' : 'multi';
+  app.innerHTML = heading(titles[scope], modes[mode]) +
+    '<div class="stack"><div><p class="muted small" id="progress-text">第 ' + (active.index + 1) + ' / ' + order.length +
+    ' 題 · ' + (mode === 'instant' ? '已對答案 ' : '已作答 ') + completed + ' / ' + order.length +
+    '</p><progress id="progress" aria-label="完成進度" max="' + order.length + '" value="' + completed + '"></progress></div>' +
+    '<section class="panel question"><div class="meta"><span class="tag">原題 ' + q.id + ' · ' + types[type] +
+    '</span></div><h2 id="prompt" tabindex="-1">' + escapeText(q.text) +
+    '</h2><fieldset aria-describedby="prompt"' + (revealed ? ' disabled' : '') + '><legend class="muted">' +
+    (type === 'single' ? '請選一個答案' : '可勾選多個答案') + '</legend>' +
+    optionMarkup(q, selected, revealed, true) + '</fieldset>' +
+    (revealed ? '<p class="feedback ' + (correct(q, selected) ? 'correct-text' : 'incorrect-text') +
+      '" id="feedback" tabindex="-1">' + (correct(q, selected) ? '答對了' : '答錯了') +
+      '　正確答案 ' + answerText(q) + '</p>' : '') +
+    '</section></div><div class="quiz-nav"><div class="actions"><button type="button" id="prev"' +
+    (active.index === 0 ? ' disabled' : '') + '>上一題</button><button type="button" id="next"' +
+    (active.index === order.length - 1 ? ' disabled' : '') + '>下一題</button></div><div class="actions">' +
+    (mode === 'instant' && !revealed ? '<button type="button" id="check" class="primary"' +
+      (!selected.length ? ' disabled' : '') + '>對答案</button>' : '') +
+    '<button type="button" id="finish" class="primary"' +
+    (!allDone ? ' disabled' : '') + '>' + (mode === 'instant' ? '查看成績' : '交卷並對答案') + '</button>' +
+    '</div></div><p class="small muted" id="finish-hint"' + (allDone || active.index !== order.length - 1 ? ' hidden' : '') +
+    '>' + (mode === 'instant' ? '每題對完答案後即可查看成績。' : '全部作答後即可交卷。') +
+    '</p><details class="panel" style="margin-top:13px"' + (openGrid ? ' open' : '') + '><summary>跳至指定題目</summary>' +
+    '<div class="grid">' + order.map((item, index) => {
+      const answered = mode === 'instant' ? active.graded[item.id] : active.answers[item.id]?.length;
+      return '<button type="button" data-jump="' + index + '" aria-label="第 ' + (index + 1) + ' 題，' +
+        (answered ? '已完成' : '待完成') + '"' + (answered ? ' class="answered"' : '') +
+        (active.index === index ? ' aria-current="step"' : '') + '>' + (index + 1) + '</button>';
+    }).join('') + '</div></details>';
+  app.querySelector('fieldset').addEventListener('change', () => {
+    const picks = Array.from(app.querySelectorAll('input[name="choice"]:checked'), input => Number(input.value));
+    active.answers[q.id] = picks;
+    save();
+    app.querySelectorAll('label.option').forEach(label => {
+      label.classList.toggle('selected', label.querySelector('input').checked);
+    });
+    if (mode === 'instant') {
+      app.querySelector('#check').disabled = !picks.length;
+      return;
+    }
+    const newCount = answeredCount();
+    app.querySelector('#progress').value = newCount;
+    app.querySelector('#progress-text').textContent = '第 ' + (active.index + 1) + ' / ' + order.length +
+      ' 題 · 已作答 ' + newCount + ' / ' + order.length;
+    const jump = app.querySelector('[aria-current="step"]');
+    jump.classList.toggle('answered', picks.length > 0);
+    jump.setAttribute('aria-label', '第 ' + (active.index + 1) + ' 題，' + (picks.length ? '已完成' : '待完成'));
+    app.querySelector('#finish').disabled = newCount !== order.length;
+    app.querySelector('#finish-hint').hidden = newCount === order.length || active.index !== order.length - 1;
+  });
+  app.querySelector('#check')?.addEventListener('click', () => {
+    if (!active.answers[q.id]?.length) return;
+    active.graded[q.id] = true;
+    save();
+    showQuestion(false, app.querySelector('details').open, true);
+  });
+  app.querySelector('#finish')?.addEventListener('click', finish);
+  const navigate = (index, keepGrid = false) => {
+    active.index = index;
+    save();
+    showQuestion(true, keepGrid);
+  };
+  app.querySelector('#prev').addEventListener('click', () => navigate(active.index - 1));
+  app.querySelector('#next').addEventListener('click', () => navigate(active.index + 1));
+  app.querySelectorAll('[data-jump]').forEach(button => {
+    button.addEventListener('click', () => navigate(Number(button.dataset.jump)));
+  });
+  if (moveFocus) {
+    app.querySelector('#prompt').focus({preventScroll: true});
+    window.scrollTo(0, 0);
   }
- }
- openExport();
+  if (feedbackFocus) app.querySelector('#feedback').focus();
 }
-function copyWrong(){
- const box=$('exportText');box.focus();box.select();box.setSelectionRange(0,box.value.length);
- let ok=false;
- try{ok=document.execCommand('copy')}catch(e){}
- if(ok){$('copyStatus').textContent='已複製錯題文字。';return}
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(box.value).then(()=>{$('copyStatus').textContent='已複製錯題文字。'},()=>{$('copyStatus').textContent='請長按文字區域後選擇「複製」。'});
- }else{$('copyStatus').textContent='請長按文字區域後選擇「複製」。'}
+
+function finish() {
+  if (answeredCount() !== order.length) return;
+  active.finished = true;
+  save();
+  showResults();
+  focusHeading();
 }
-$('startBtn').addEventListener('click',beginNormal);
-$('nextBtn').addEventListener('click',advance);
-$('earlyBtn').addEventListener('click',()=>{if(confirm('要提前結束並查看目前的成績嗎？'))finish()});
-$('againBtn').addEventListener('click',()=>show('setup'));
-$('retryBtn').addEventListener('click',()=>{const wrong=getWrong();if(wrong.length)begin(wrong.map(r=>r.q.entry))});
-$('saveBtn').addEventListener('click',saveWrong);
-$('copyWrongBtn').addEventListener('click',copyWrong);
-$('downloadWrongBtn').addEventListener('click',downloadWrong);
-$('closeExportBtn').addEventListener('click',closeExport);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeExport()});
-document.querySelectorAll('#unitGrid input').forEach(e=>e.addEventListener('change',poolChanged));
-document.addEventListener('keydown',e=>{
- if(!$('exportSheet').classList.contains('hide')||$('quiz').classList.contains('hide')||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
- if(e.key==='Enter'&&answered){e.preventDefault();advance();return}
- if(!answered){const i=names.indexOf(e.key.toUpperCase());if(i!==-1){e.preventDefault();choose(i)}}
-});
-poolChanged();
-})();
+
+function reviewCard(q, selected) {
+  const testing = selected !== undefined;
+  const status = testing ? (correct(q, selected) ? ' · 答對' : ' · 答錯') : '';
+  return '<article class="panel question"><div class="meta"><span class="tag">原題 ' + q.id +
+    ' · ' + (q.answer.length === 1 ? '單選' : '複選') + status + '</span></div>' +
+    '<h3>' + escapeText(q.text) + '</h3><ul style="list-style:none;margin:0;padding:0">' +
+    optionMarkup(q, selected || [], true, false) + '</ul><p class="feedback correct-text">正確答案 ' +
+    answerText(q) + '</p>' + (testing ? '<p class="small muted">你的答案 ' +
+    selected.map(index => '(' + (index + 1) + ')').join('、') + '</p>' : '') + '</article>';
+}
+
+function showResults() {
+  const score = order.filter(q => correct(q, active.answers[q.id])).length;
+  app.innerHTML = heading(titles[scope] + '成績', modes[mode]) +
+    '<div class="stack"><section class="panel mode"><div><p class="score">' + score + ' / ' + order.length +
+    '</p><p class="muted">答對 ' + score + ' 題 · 答錯 ' + (order.length - score) + ' 題</p></div>' +
+    '<button type="button" class="primary" id="restart">重新作答</button></section>' +
+    '<div class="actions" role="group" aria-label="成績篩選"><button type="button" data-result="all">全部題目</button>' +
+    '<button type="button" data-result="wrong">只看錯題</button></div><div class="stack" id="result-list"></div></div>';
+  const buttons = app.querySelectorAll('[data-result]');
+  const draw = () => {
+    const questions = resultsFilter === 'wrong' ? order.filter(q => !correct(q, active.answers[q.id])) : order;
+    app.querySelector('#result-list').innerHTML = questions.map(q => reviewCard(q, active.answers[q.id])).join('') ||
+      '<p class="panel">這次全部答對。</p>';
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.result === resultsFilter));
+  };
+  buttons.forEach(button => button.addEventListener('click', () => { resultsFilter = button.dataset.result; draw(); }));
+  app.querySelector('#restart').addEventListener('click', () => start(scope + '/' + mode, true));
+  draw();
+}
+
+function showBank() {
+  home.hidden = false;
+  app.innerHTML = heading('複習題庫', '依原題號排列，正確答案以綠色標示。') +
+    '<div class="stack"><div class="actions" role="group" aria-label="題型篩選">' +
+    Object.entries(types).map(([type, label]) => '<button type="button" data-bank="' + type + '">' +
+      label + ' ' + groups[type].length + '</button>').join('') + '</div>' +
+    '<div class="search-row"><label for="search">搜尋題號或關鍵字</label><input class="search" id="search" type="search"></div>' +
+    '<p class="muted small" id="bank-count" role="status"></p><div class="stack" id="bank-list"></div></div>';
+  const search = app.querySelector('#search');
+  const buttons = app.querySelectorAll('[data-bank]');
+  const draw = () => {
+    const term = search.value.trim().toLowerCase();
+    const matches = groups[bankFilter].filter(q => !term ||
+      (/^#?\d+$/.test(term) ? q.id === Number(term.replace('#', '')) :
+        [q.text, ...q.options].some(text => text.toLowerCase().includes(term))));
+    app.querySelector('#bank-count').textContent = '顯示 ' + matches.length + ' 題';
+    app.querySelector('#bank-list').innerHTML = matches.map(q => reviewCard(q)).join('') ||
+      '<p class="panel">沒有符合的題目。</p>';
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.bank === bankFilter));
+  };
+  buttons.forEach(button => button.addEventListener('click', () => { bankFilter = button.dataset.bank; draw(); }));
+  search.addEventListener('input', draw);
+  draw();
+  focusHeading();
+}
+
+home.addEventListener('click', () => showHome());
+showHome(false);
 </script>
 </body>
 </html>
