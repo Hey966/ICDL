@@ -44,6 +44,10 @@ button[hidden], [hidden] { display: none; }
 h1:focus, h2:focus { outline: none; }
 .search { width: min(100%, 400px); border: 1px solid #9bb2a9; border-radius: 9px; padding: 9px 12px; min-height: 44px; }
 .search-row { display: grid; gap: 5px; }
+.count-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.count-row input { width: 92px; min-height: 44px; border: 1px solid #9bb2a9; border-radius: 9px; padding: 7px 10px; }
+.mode-settings { display: grid; gap: 10px; min-width: 0; }
+.resume-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .tag { display: inline-flex; align-items: center; color: var(--deep); background: #e2f0e9; border-radius: 30px; padding: 2px 10px; font-size: .83rem; font-weight: 700; }
 .question { display: grid; gap: 13px; min-width: 0; }
 fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
@@ -135,29 +139,93 @@ function focusHeading() {
 
 function showHome(focus = true) {
   home.hidden = true;
-  app.innerHTML = heading('ICDL 練習與測驗', '共 199 題 · 單選 157 題 · 複選 42 題') +
-    '<div class="stack">' + Object.entries(titles).map(([type, title]) =>
-      '<section class="panel mode"><div><h2>' + title + '</h2><p class="muted">' + groups[type].length +
-      ' 題</p></div><div class="actions">' + Object.entries(modes).map(([timing, label]) =>
-        '<button type="button" data-start="' + type + '/' + timing + '">' + label + '</button>'
-      ).join('') + '</div></section>'
-    ).join('') + '<section class="panel mode"><div><h2>複習題庫</h2><p class="muted">查看原題、選項及正確答案</p></div>' +
+  app.innerHTML = heading('ICDL 練習與測驗', '共 199 題 · 單選 157 題 · 複選 42 題 · 每次新測驗隨機抽題及排列選項') +
+    '<div class="stack">' + Object.entries(titles).map(([type, title]) => {
+      const total = groups[type].length;
+      const savedButtons = Object.entries(modes).map(([timing, label]) => {
+        const key = type + '/' + timing;
+        const attempt = sessions[key];
+        if (!attempt) return '';
+        const count = attempt.questionIds?.length ?? total;
+        return '<button type="button" data-resume="' + key + '">' +
+          (attempt.finished ? '上次成績' : '繼續作答') + ' · ' + label + '（' + count + ' 題）</button>';
+      }).join('');
+      return '<section class="panel mode"><div><h2>' + title + '</h2><p class="muted">題庫共 ' + total +
+        ' 題</p></div><div class="mode-settings"><div class="count-row">' +
+        '<label for="count-' + type + '">測驗題數</label><input id="count-' + type +
+        '" type="number" inputmode="numeric" min="1" max="' + total +
+        '" step="1" required value="' + total + '"><span class="muted small">1～' + total + ' 題</span>' +
+        '<button type="button" data-full="' + type + '">全題</button></div>' +
+        '<div class="actions">' + Object.entries(modes).map(([timing, label]) =>
+          '<button class="primary" type="button" data-start="' + type + '/' + timing + '">' + label + '</button>'
+        ).join('') + '</div>' + (savedButtons ? '<div class="resume-row">' + savedButtons + '</div>' : '') +
+        '</div></section>';
+    }).join('') + '<section class="panel mode"><div><h2>複習題庫</h2><p class="muted">查看原題、選項及正確答案</p></div>' +
     '<button class="primary" type="button" id="open-bank">開啟題庫</button></section></div>';
+  app.querySelectorAll('[data-full]').forEach(button => {
+    button.addEventListener('click', () => {
+      const type = button.dataset.full;
+      app.querySelector('#count-' + type).value = groups[type].length;
+    });
+  });
   app.querySelectorAll('[data-start]').forEach(button => {
-    button.addEventListener('click', () => start(button.dataset.start));
+    button.addEventListener('click', () => {
+      const key = button.dataset.start;
+      const type = key.split('/')[0];
+      const input = app.querySelector('#count-' + type);
+      if (!input.reportValidity()) return;
+      const count = Number(input.value);
+      if (sessions[key] && !sessions[key].finished &&
+          !window.confirm('開始新測驗會替換此模式尚未完成的作答。確定開始？')) return;
+      start(key, true, count);
+    });
+  });
+  app.querySelectorAll('[data-resume]').forEach(button => {
+    button.addEventListener('click', () => start(button.dataset.resume));
   });
   app.querySelector('#open-bank').addEventListener('click', showBank);
   if (focus) focusHeading();
 }
 
-function start(key, restart = false) {
+function shuffle(items) {
+  const result = items.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function start(key, restart = false, count) {
   [scope, mode] = key.split('/');
-  order = groups[scope];
+  const pool = groups[scope];
   if (restart || !sessions[key]) {
-    sessions[key] = { index: 0, answers: {}, graded: {}, finished: false };
-    save();
+    const requested = count ?? sessions[key]?.questionIds?.length ?? pool.length;
+    if (!Number.isInteger(requested) || requested < 1 || requested > pool.length) return;
+    sessions[key] = {
+      index: 0, answers: {}, graded: {}, finished: false,
+      questionIds: shuffle(pool.map(q => q.id)).slice(0, requested)
+    };
   }
   active = sessions[key];
+  // Older sessions covered the entire pool in its original order.
+  if (!active.questionIds) active.questionIds = pool.map(q => q.id);
+  const byId = new Map(pool.map(q => [q.id, q]));
+  const questions = active.questionIds.map(id => byId.get(id));
+  // Store permutations per attempt so navigation and saved answers remain consistent.
+  if (!active.permutations) {
+    active.permutations = {};
+    for (const q of questions) {
+      const indices = q.options.map((_, i) => i);
+      active.permutations[q.id] = active.answers[q.id]?.length ? indices : shuffle(indices);
+    }
+  }
+  save();
+  order = questions.map(q => {
+    const indices = active.permutations[q.id];
+    return {...q, options: indices.map(i => q.options[i]),
+      answer: indices.map((original, position) => q.answer.includes(original) ? position : -1).filter(i => i >= 0)};
+  });
   home.hidden = false;
   resultsFilter = 'all';
   if (active.finished) showResults();
@@ -165,7 +233,7 @@ function start(key, restart = false) {
   focusHeading();
 }
 
-function optionMarkup(q, selected, revealed, interactive) {
+function optionMarkup(q, selected, revealed, interactive, allowMultiple = q.answer.length > 1) {
   return q.options.map((text, index) => {
     const picked = selected.includes(index);
     const state = revealed && q.answer.includes(index) ? ' correct'
@@ -174,7 +242,7 @@ function optionMarkup(q, selected, revealed, interactive) {
     const content = '<span class="numeral">(' + (index + 1) + ')</span>' + escapeText(text) + annotation;
     if (!interactive) return '<li class="option' + state + '"><span>' + content + '</span></li>';
     return '<label class="option' + state + '"><input type="' +
-      (q.answer.length === 1 ? 'radio' : 'checkbox') + '" name="choice" value="' + index +
+      (allowMultiple ? 'checkbox' : 'radio') + '" name="choice" value="' + index +
       '"' + (picked ? ' checked' : '') + '><span>' + content + '</span></label>';
   }).join('');
 }
@@ -193,16 +261,16 @@ function showQuestion(moveFocus = false, openGrid = false, feedbackFocus = false
   const revealed = mode === 'instant' && !!active.graded[q.id];
   const completed = answeredCount();
   const allDone = completed === order.length;
-  const type = q.answer.length === 1 ? 'single' : 'multi';
+  const allowMultiple = scope === 'all' || q.answer.length > 1;
   app.innerHTML = heading(titles[scope], modes[mode]) +
     '<div class="stack"><div><p class="muted small" id="progress-text">第 ' + (active.index + 1) + ' / ' + order.length +
     ' 題 · ' + (mode === 'instant' ? '已對答案 ' : '已作答 ') + completed + ' / ' + order.length +
     '</p><progress id="progress" aria-label="完成進度" max="' + order.length + '" value="' + completed + '"></progress></div>' +
-    '<section class="panel question"><div class="meta"><span class="tag">原題 ' + q.id + ' · ' + types[type] +
+    '<section class="panel question"><div class="meta"><span class="tag">原題 ' + q.id + (scope === 'all' ? '' : ' · ' + types[scope]) +
     '</span></div><h2 id="prompt" tabindex="-1">' + escapeText(q.text) +
     '</h2><fieldset aria-describedby="prompt"' + (revealed ? ' disabled' : '') + '><legend class="muted">' +
-    (type === 'single' ? '請選一個答案' : '可勾選多個答案') + '</legend>' +
-    optionMarkup(q, selected, revealed, true) + '</fieldset>' +
+    (allowMultiple ? '請勾選所有正確答案' : '請選一個答案') + '</legend>' +
+    optionMarkup(q, selected, revealed, true, allowMultiple) + '</fieldset>' +
     (revealed ? '<p class="feedback ' + (correct(q, selected) ? 'correct-text' : 'incorrect-text') +
       '" id="feedback" tabindex="-1">' + (correct(q, selected) ? '答對了' : '答錯了') +
       '　正確答案 ' + answerText(q) + '</p>' : '') +
