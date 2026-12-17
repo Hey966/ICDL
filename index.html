@@ -146,9 +146,13 @@ function showHome(focus = true) {
         const key = type + '/' + timing;
         const attempt = sessions[key];
         if (!attempt) return '';
-        const count = attempt.questionIds?.length ?? total;
+        const current = attempt.wrongReview || attempt;
+        const count = current.questionIds?.length ?? total;
+        const action = current.retryRound
+          ? (current.finished ? '錯題複習成績' : '繼續錯題複習')
+          : (current.finished ? '上次成績' : '繼續作答');
         return '<button type="button" data-resume="' + key + '">' +
-          (attempt.finished ? '上次成績' : '繼續作答') + ' · ' + label + '（' + count + ' 題）</button>';
+          action + ' · ' + label + '（' + count + ' 題）</button>';
       }).join('');
       return '<section class="panel mode"><div><h2>' + title + '</h2><p class="muted">題庫共 ' + total +
         ' 題</p></div><div class="mode-settings"><div class="count-row">' +
@@ -175,7 +179,8 @@ function showHome(focus = true) {
       const input = app.querySelector('#count-' + type);
       if (!input.reportValidity()) return;
       const count = Number(input.value);
-      if (sessions[key] && !sessions[key].finished &&
+      const saved = sessions[key]?.wrongReview || sessions[key];
+      if (saved && !saved.finished &&
           !window.confirm('開始新測驗會替換此模式尚未完成的作答。確定開始？')) return;
       start(key, true, count);
     });
@@ -196,7 +201,7 @@ function shuffle(items) {
   return result;
 }
 
-function start(key, restart = false, count) {
+function start(key, restart = false, count, original = false) {
   [scope, mode] = key.split('/');
   const pool = groups[scope];
   if (restart || !sessions[key]) {
@@ -207,7 +212,7 @@ function start(key, restart = false, count) {
       questionIds: shuffle(pool.map(q => q.id)).slice(0, requested)
     };
   }
-  active = sessions[key];
+  active = original ? sessions[key] : (sessions[key].wrongReview || sessions[key]);
   // Older sessions covered the entire pool in its original order.
   if (!active.questionIds) active.questionIds = pool.map(q => q.id);
   const byId = new Map(pool.map(q => [q.id, q]));
@@ -262,7 +267,7 @@ function showQuestion(moveFocus = false, openGrid = false, feedbackFocus = false
   const completed = answeredCount();
   const allDone = completed === order.length;
   const allowMultiple = scope === 'all' || q.answer.length > 1;
-  app.innerHTML = heading(titles[scope], modes[mode]) +
+  app.innerHTML = heading(active.retryRound ? '錯題複習 · 第 ' + active.retryRound + ' 輪' : titles[scope], modes[mode]) +
     '<div class="stack"><div><p class="muted small" id="progress-text">第 ' + (active.index + 1) + ' / ' + order.length +
     ' 題 · ' + (mode === 'instant' ? '已對答案 ' : '已作答 ') + completed + ' / ' + order.length +
     '</p><progress id="progress" aria-label="完成進度" max="' + order.length + '" value="' + completed + '"></progress></div>' +
@@ -354,12 +359,40 @@ function reviewCard(q, selected) {
     selected.map(index => '(' + (index + 1) + ')').join('、') + '</p>' : '') + '</article>';
 }
 
+function startWrongReview() {
+  if (!active.finished) return;
+  const key = scope + '/' + mode;
+  const root = sessions[key];
+  // When viewing the original results, continue the existing review instead of resetting it.
+  if (active === root && root.wrongReview) {
+    start(key);
+    return;
+  }
+  const wrongIds = order.filter(q => !correct(q, active.answers[q.id])).map(q => q.id);
+  if (!wrongIds.length) return;
+  root.wrongReview = {
+    index: 0, answers: {}, graded: {}, finished: false,
+    questionIds: shuffle(wrongIds), retryRound: (active.retryRound || 0) + 1
+  };
+  start(key);
+}
+
 function showResults() {
   const score = order.filter(q => correct(q, active.answers[q.id])).length;
-  app.innerHTML = heading(titles[scope] + '成績', modes[mode]) +
+  const wrongCount = order.length - score;
+  const existingReview = !active.retryRound && sessions[scope + '/' + mode].wrongReview;
+  const retryLabel = existingReview
+    ? (existingReview.finished ? '查看錯題複習成績' : '繼續錯題複習')
+    : (active.retryRound ? '再次複習錯題' : '開始錯題複習') + '（' + wrongCount + ' 題）';
+  app.innerHTML = heading(active.retryRound ? '錯題複習成績 · 第 ' + active.retryRound + ' 輪' : titles[scope] + '成績', modes[mode]) +
     '<div class="stack"><section class="panel mode"><div><p class="score">' + score + ' / ' + order.length +
-    '</p><p class="muted">答對 ' + score + ' 題 · 答錯 ' + (order.length - score) + ' 題</p></div>' +
-    '<button type="button" class="primary" id="restart">重新作答</button></section>' +
+    '</p><p class="muted">答對 ' + score + ' 題 · 答錯 ' + wrongCount + ' 題</p>' +
+    (wrongCount ? '<p class="small muted">答對的題目不再納入下一輪錯題複習。</p>'
+      : '<p class="feedback correct-text">全部答對！' + (active.retryRound ? '本次錯題複習已完成。' : '') + '</p>') +
+    '</div><div class="actions">' +
+    (wrongCount ? '<button type="button" class="primary" id="retry-wrong">' + retryLabel + '</button>' : '') +
+    (active.retryRound ? '<button type="button" id="original-results">查看首次成績</button>' : '') +
+    '<button type="button"' + (wrongCount ? '' : ' class="primary"') + ' id="restart">重新作答</button></div></section>' +
     '<div class="actions" role="group" aria-label="成績篩選"><button type="button" data-result="all">全部題目</button>' +
     '<button type="button" data-result="wrong">只看錯題</button></div><div class="stack" id="result-list"></div></div>';
   const buttons = app.querySelectorAll('[data-result]');
@@ -370,7 +403,14 @@ function showResults() {
     buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.result === resultsFilter));
   };
   buttons.forEach(button => button.addEventListener('click', () => { resultsFilter = button.dataset.result; draw(); }));
-  app.querySelector('#restart').addEventListener('click', () => start(scope + '/' + mode, true));
+  app.querySelector('#retry-wrong')?.addEventListener('click', startWrongReview);
+  app.querySelector('#original-results')?.addEventListener('click', () => start(scope + '/' + mode, false, undefined, true));
+  app.querySelector('#restart').addEventListener('click', () => {
+    const key = scope + '/' + mode;
+    if (sessions[key].wrongReview && !sessions[key].wrongReview.finished &&
+        !window.confirm('重新作答會替換尚未完成的錯題複習。確定開始？')) return;
+    start(key, true);
+  });
   draw();
 }
 
